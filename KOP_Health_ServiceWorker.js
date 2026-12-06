@@ -1,4 +1,4 @@
-const CACHE_NAME = "kop-health-os-v2";
+const CACHE_NAME = "kop-health-os-v3";
 const ASSETS = [
   "./",
   "./KOP_Health_Tracker.html",
