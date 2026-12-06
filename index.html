@@ -583,7 +583,7 @@
 
     @media (max-width: 820px) {
       .app { width: min(100% - 20px, 720px); }
-      .topbar { border-radius: 20px; padding: 20px; margin-top: 10px; }
+      .topbar { min-height: auto; border-radius: 22px; padding: 20px; margin-top: 10px; }
       .nav { top: 6px; }
       .grid-4, .grid-3, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-row { grid-template-columns: 1fr 1fr; }
@@ -592,18 +592,60 @@
       .settings-form { grid-template-columns: repeat(2, 1fr); }
       .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-layout { grid-template-columns: 1fr; }
-      .hero-orbit { display: none; }
+      .hero-orbit { display: flex; flex-direction: row; justify-content: space-between; margin-top: 14px; }
+      .energy-ring { width: 148px; height: 148px; }
+      .hero-mini-stats { flex-direction: column; align-items: stretch; justify-content: center; flex: 1; max-width: 190px; }
+      .hero-mini-stats span { text-align: center; }
+      .top-actions { margin-top: 15px; }
     }
 
     @media (max-width: 520px) {
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .nav button { padding: 10px 12px; font-size: 13px; }
-      .top-actions { gap: 7px; }
+      body { padding-bottom: calc(86px + var(--safe-bottom)); }
+      .app { width: calc(100% - 16px); }
+      .topbar { padding: 17px; border-radius: 19px; }
+      .brand-copy h1 { font-size: 28px; }
+      .brand-copy .sub { font-size: 12px; }
+      .hero-orbit { flex-direction: column; align-items: center; }
+      .energy-ring { width: 136px; height: 136px; }
+      .energy-ring-inner strong { font-size: 28px; }
+      .hero-mini-stats { flex-direction: row; max-width: none; width: 100%; }
+      .hero-mini-stats span { flex: 1; }
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 15px; border-radius: 16px; }
+      .metric { font-size: 27px; }
+      .section-title h2 { font-size: 20px; }
+      .nav {
+        position: fixed;
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + var(--safe-bottom));
+        z-index: 50;
+        margin: 0;
+        border-radius: 18px;
+        box-shadow: 0 12px 34px rgba(15,44,35,.24);
+      }
+      .nav button { min-width: 76px; padding: 10px 12px; font-size: 12px; }
+      .nav button::before { display: block; font-size: 16px; line-height: 1; margin-bottom: 3px; }
+      .nav button[data-view="today"]::before { content: "◉"; }
+      .nav button[data-view="food"]::before { content: "＋"; }
+      .nav button[data-view="exercise"]::before { content: "⚡"; }
+      .nav button[data-view="trend"]::before { content: "↗"; }
+      .nav button[data-view="plan"]::before { content: "◎"; }
+      .nav button[data-view="settings"]::before { content: "⚙"; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-row .field:first-child,
+      .form-row button { grid-column: auto; }
+      .top-actions { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .top-actions button { flex: 0 0 auto; }
       .food-item { grid-template-columns: auto 1fr auto; }
       .food-item .delete { grid-column: 2 / -1; justify-self: end; }
       .settings-form { grid-template-columns: 1fr; }
       .brand-mark { width: 50px; height: 50px; flex-basis: 50px; font-size: 27px; border-radius: 15px; }
       .local-pill { display: none; }
+      .chart-card { min-height: 230px; }
+      .week-chart { gap: 5px; }
     }
   </style>
 </head>
@@ -1958,7 +2000,15 @@
     });
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
-      navigator.serviceWorker.register("./KOP_Health_ServiceWorker.js").catch(() => {});
+      navigator.serviceWorker.register("./KOP_Health_ServiceWorker.js")
+        .then(registration => registration.update())
+        .catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!sessionStorage.getItem("kop-sw-reloaded")) {
+          sessionStorage.setItem("kop-sw-reloaded", "1");
+          location.reload();
+        }
+      });
     }
     populateSettings();
     renderAll();
