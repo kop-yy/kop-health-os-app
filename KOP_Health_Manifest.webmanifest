@@ -1,0 +1,19 @@
+{
+  "name": "KOP Health OS",
+  "short_name": "KOP",
+  "description": "KOP 的本地饮食、训练、饮水和体重记录器",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f2e7",
+  "theme_color": "#163f33",
+  "icons": [
+    {
+      "src": "./KOP_Health_Icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
