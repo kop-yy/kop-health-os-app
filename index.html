@@ -532,6 +532,121 @@
       font-size: 11px;
     }
 
+    .ai-photo-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .ai-photo-tools .btn { flex: 1 1 210px; }
+
+    .ai-result {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #cbdad2;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 100% 0, rgba(195,146,66,.12), transparent 34%),
+        linear-gradient(145deg, #f7fbf8, #fffdf8);
+    }
+
+    .ai-result-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .ai-result-head strong { color: var(--forest); font-size: 15px; }
+    .ai-result-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .ai-confidence {
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: var(--sage);
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ai-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px auto;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.88);
+    }
+
+    .ai-item strong { display: block; color: var(--ink); }
+    .ai-item small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+    .ai-item input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
+      text-align: right;
+      color: var(--forest);
+      font-weight: 800;
+      background: #fff;
+    }
+
+    .ai-remove {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #efd6d0;
+      border-radius: 50%;
+      color: var(--coral);
+      background: #fff7f5;
+      font-weight: 900;
+    }
+
+    .ai-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--forest), var(--teal));
+      font-size: 12px;
+    }
+
+    .ai-total strong { font-size: 15px; }
+
+    .ai-disclaimer {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .api-key-status {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: #f3f7f4;
+      border: 1px solid #d9e4dd;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .api-key-status strong { color: var(--forest); }
+    .api-key-status.configured { background: #edf7f1; border-color: #bfd9ca; }
+
     .water-row, .training-row {
       display: flex;
       gap: 8px;
@@ -688,6 +803,7 @@
       .top-actions button { flex: 0 0 auto; }
       .food-item { grid-template-columns: auto 1fr auto; }
       .food-item .delete { grid-column: 2 / -1; justify-self: end; }
+      .ai-item { grid-template-columns: minmax(0, 1fr) 78px auto; gap: 7px; padding: 10px; }
       .settings-form { grid-template-columns: 1fr; }
       .brand-mark { width: 50px; height: 50px; flex-basis: 50px; font-size: 27px; border-radius: 15px; }
       .local-pill { display: none; }
@@ -842,8 +958,8 @@
       </article>
 
       <div class="section-title">
-        <h2>饮食照片</h2>
-        <span>照片只保存在本机浏览器</span>
+        <h2>拍照计算营养</h2>
+        <span>照片平时只存本机，识别时才上传</span>
       </div>
       <article class="card">
         <form class="form-row" id="photoForm">
@@ -861,8 +977,13 @@
             <label for="photoNote">备注</label>
             <input id="photoNote" placeholder="例如：山姆鸡胸肉套餐">
           </div>
-          <button class="btn primary" type="submit">添加照片</button>
+          <button class="btn ghost" type="submit">仅保存照片</button>
         </form>
+        <div class="ai-photo-tools">
+          <button class="btn primary" id="recognizePhotoBtn" type="button">用 DeepSeek 识别营养</button>
+        </div>
+        <div class="status" id="visionStatus">选择一张饭菜照片后，可以自动估算食物和营养。首次使用需先去“设置”填写 DeepSeek API Key。</div>
+        <div id="visionResult"></div>
         <div class="photo-grid" id="photoGallery"></div>
       </article>
     </section>
@@ -1009,6 +1130,24 @@
         </form>
       </article>
 
+      <div class="section-title"><h2>DeepSeek 拍照识别</h2><span>只保存密钥，不上传饮食记录</span></div>
+      <article class="card">
+        <div class="settings-form">
+          <div class="field full">
+            <label for="deepseekApiKey">DeepSeek API Key</label>
+            <input id="deepseekApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="在这里粘贴 API Key，不会写进公开网页">
+          </div>
+          <div class="field"><button class="btn primary" id="saveDeepseekKeyBtn" type="button">保存密钥</button></div>
+          <div class="field"><button class="btn ghost" id="clearDeepseekKeyBtn" type="button">删除密钥</button></div>
+          <div class="field full">
+            <div class="api-key-status" id="deepseekKeyStatus">
+              <span>尚未设置。识别照片前需要填写密钥。</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">密钥只保存在这台手机的浏览器中，并直接发送给 DeepSeek。可前往 <a href="https://platform.deepseek.com/" target="_blank" rel="noopener">DeepSeek 开放平台</a> 登录后创建；识别可能按 DeepSeek 的实际用量产生少量费用。不要把密钥发给其他人。</p>
+      </article>
+
       <div class="section-title"><h2>添加自定义食物</h2><span>按包装营养标签填写每100克</span></div>
       <article class="card">
         <form class="settings-form" id="customFoodForm">
@@ -1031,12 +1170,42 @@
       </article>
     </section>
 
-    <div class="footer-note">数据保存在本机浏览器 · 不上传服务器 · 不替代医生诊疗</div>
+    <div class="footer-note">饮食数据默认保存在本机 · 仅在主动使用拍照识别时上传照片 · 不替代医生诊疗</div>
   </main>
   <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = "kop_health_os_v1";
+    const DEEPSEEK_KEY_STORAGE = "kop_deepseek_api_key_v1";
+    const DEEPSEEK_API_BASE = "https://api.deepseek.com";
+    const MEAL_NUTRITION_SCHEMA = {
+      type: "object",
+      properties: {
+        meal_summary: {type: "string"},
+        items: {
+          type: "array",
+          maxItems: 12,
+          items: {
+            type: "object",
+            properties: {
+              name: {type: "string"},
+              grams: {type: "number"},
+              calories: {type: "number"},
+              protein_g: {type: "number"},
+              carbs_g: {type: "number"},
+              fat_g: {type: "number"},
+              confidence: {type: "string", enum: ["high", "medium", "low"]},
+              high_purine: {type: "boolean"}
+            },
+            required: ["name", "grams", "calories", "protein_g", "carbs_g", "fat_g", "confidence", "high_purine"],
+            additionalProperties: false
+          }
+        },
+        warnings: {type: "array", items: {type: "string"}}
+      },
+      required: ["meal_summary", "items", "warnings"],
+      additionalProperties: false
+    };
     const BASE_FOODS = [
       ["鸡胸肉（生）",120,23,0,2.5,false,"肉蛋水产"],
       ["去皮鸡腿肉（生）",145,19,0,7.5,false,"肉蛋水产"],
@@ -1298,6 +1467,8 @@
     let state = loadState();
     let currentDate = localISO();
     let activeView = "today";
+    let pendingVisionItems = [];
+    let visionBusy = false;
 
     function populateFoodSelect() {
       const select = document.getElementById("foodSelect");
@@ -1407,7 +1578,7 @@
             <span class="meal-badge">${escapeHtml(item.meal)}</span>
             <div>
               <div class="food-name">${escapeHtml(item.food)}</div>
-              <div class="food-meta">${item.grams}g · 蛋白 ${round(item.p)}g · 碳水 ${round(item.c)}g · 脂肪 ${round(item.f)}g</div>
+              <div class="food-meta">${item.grams}g · 蛋白 ${round(item.p)}g · 碳水 ${round(item.c)}g · 脂肪 ${round(item.f)}g${item.source === "deepseek" ? " · DeepSeek估算" : ""}</div>
             </div>
             <div class="food-kcal">${Math.round(item.kcal)} kcal</div>
             <button class="btn small ghost delete" data-delete="${item.id}" type="button">删除</button>
@@ -1725,6 +1896,410 @@
       toast("运动记录已删除");
     }
 
+    function getDeepseekKey() {
+      try {
+        return (localStorage.getItem(DEEPSEEK_KEY_STORAGE) || "").trim();
+      } catch (error) {
+        return "";
+      }
+    }
+
+    function renderDeepseekKeyStatus() {
+      const status = document.getElementById("deepseekKeyStatus");
+      const key = getDeepseekKey();
+      if (!key) {
+        status.className = "api-key-status";
+        status.innerHTML = "<span>尚未设置。识别照片前需要填写密钥。</span>";
+        return;
+      }
+      const masked = key.length > 10 ? `${key.slice(0, 4)}••••••${key.slice(-4)}` : "••••••";
+      status.className = "api-key-status configured";
+      status.innerHTML = `<span><strong>已保存</strong> · ${escapeHtml(masked)}</span><span>仅此设备</span>`;
+    }
+
+    function saveDeepseekKey() {
+      const input = document.getElementById("deepseekApiKey");
+      const key = input.value.trim();
+      if (!key) {
+        toast("请先粘贴 DeepSeek API Key");
+        return;
+      }
+      try {
+        localStorage.setItem(DEEPSEEK_KEY_STORAGE, key);
+      } catch (error) {
+        toast("无法保存密钥，请检查浏览器是否禁止本地存储");
+        return;
+      }
+      input.value = "";
+      renderDeepseekKeyStatus();
+      setVisionStatus("DeepSeek 密钥已保存在这台设备，可以拍照识别了。", "good");
+      toast("DeepSeek 密钥已保存");
+    }
+
+    function clearDeepseekKey() {
+      try {
+        localStorage.removeItem(DEEPSEEK_KEY_STORAGE);
+      } catch (error) {}
+      document.getElementById("deepseekApiKey").value = "";
+      renderDeepseekKeyStatus();
+      setVisionStatus("DeepSeek 密钥已删除。照片仍可保存，但暂时不能自动识别。", "warn");
+      toast("DeepSeek 密钥已删除");
+    }
+
+    function setVisionStatus(message, type = "") {
+      const status = document.getElementById("visionStatus");
+      status.textContent = message;
+      status.className = `status ${type}`.trim();
+    }
+
+    function readImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("无法读取这张照片"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressVisionImage(file) {
+      const dataUrl = await readImageFile(file);
+      const image = await new Promise((resolve, reject) => {
+        const element = new Image();
+        element.onload = () => resolve(element);
+        element.onerror = () => reject(new Error("无法解析这张照片，请换一张 JPG 或 PNG"));
+        element.src = dataUrl;
+      });
+      const maxSide = 1280;
+      const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.82));
+      if (!blob) throw new Error("照片压缩失败，请重试");
+      return blob;
+    }
+
+    async function deepseekError(response) {
+      let detail = "";
+      try {
+        const raw = await response.text();
+        const parsed = JSON.parse(raw);
+        detail = parsed.error?.message || parsed.message || "";
+      } catch (error) {}
+      if (response.status === 401) return new Error("DeepSeek API Key 无效，请在设置中重新填写");
+      if (response.status === 402) return new Error("DeepSeek 账户余额不足，请先在开放平台充值或领取额度");
+      if (response.status === 429) return new Error("识别请求太频繁，请稍后再试");
+      return new Error(detail || `DeepSeek 请求失败（${response.status}）`);
+    }
+
+    async function uploadVisionImage(blob, key) {
+      const form = new FormData();
+      form.append("purpose", "user_data");
+      form.append("expires_after[anchor]", "created_at");
+      form.append("expires_after[seconds]", "3600");
+      form.append("file", blob, `meal-${Date.now()}.jpg`);
+      const response = await fetch(`${DEEPSEEK_API_BASE}/files`, {
+        method: "POST",
+        headers: {Authorization: `Bearer ${key}`},
+        body: form
+      });
+      if (!response.ok) throw await deepseekError(response);
+      const data = await response.json();
+      if (!data.id) throw new Error("DeepSeek 未返回图片编号");
+      return data.id;
+    }
+
+    async function deleteVisionImage(fileId, key) {
+      if (!fileId) return;
+      try {
+        await fetch(`${DEEPSEEK_API_BASE}/files/${encodeURIComponent(fileId)}`, {
+          method: "DELETE",
+          headers: {Authorization: `Bearer ${key}`}
+        });
+      } catch (error) {}
+    }
+
+    function extractResponseText(payload) {
+      if (typeof payload.output_text === "string" && payload.output_text.trim()) {
+        return payload.output_text.trim();
+      }
+      const parts = [];
+      (payload.output || []).forEach(item => {
+        if (typeof item.text === "string") parts.push(item.text);
+        (item.content || []).forEach(content => {
+          if ((content.type === "output_text" || content.type === "text") && content.text) {
+            parts.push(content.text);
+          }
+        });
+      });
+      return parts.join("\n").trim();
+    }
+
+    function normalizeVisionResult(payload) {
+      const raw = String(payload.meal_summary || "").trim();
+      const items = (Array.isArray(payload.items) ? payload.items : [])
+        .map(item => {
+          const grams = Math.max(0, Number(item.grams) || 0);
+          const kcal = Math.max(0, Number(item.calories) || 0);
+          return {
+            name: String(item.name || "未命名食物").slice(0, 60),
+            baseGrams: grams,
+            baseKcal: kcal,
+            baseP: Math.max(0, Number(item.protein_g) || 0),
+            baseC: Math.max(0, Number(item.carbs_g) || 0),
+            baseF: Math.max(0, Number(item.fat_g) || 0),
+            grams: grams || 100,
+            confidence: ["high", "medium", "low"].includes(item.confidence) ? item.confidence : "low",
+            highPurine: !!item.high_purine
+          };
+        })
+        .filter(item => item.baseGrams > 0 && item.baseKcal >= 0)
+        .slice(0, 12);
+      return {
+        summary: raw || "已根据照片估算这餐食物",
+        warnings: (Array.isArray(payload.warnings) ? payload.warnings : []).map(String).slice(0, 3),
+        items
+      };
+    }
+
+    async function analyzeMealImage(fileId, key) {
+      const prompt = [
+        "请识别这张饮食照片中的食物并估算可食用份量和营养。",
+        "按照片中已经烹调、装盘后的实际食用重量估算，包含可见的油、酱汁和配料。",
+        "如果包装营养标签清楚可见，优先按标签计算；不要识别餐具。",
+        "热量单位为 kcal，蛋白质、碳水、脂肪单位为 g；数值必须对应该食物的估算克数。",
+        "判断是否属于高嘌呤食物，例如动物内脏、红肉、虾、贝类、多数鱼类、浓肉汤和酵母提取物。",
+        "照片看不清或不是食物时，把 items 设为空数组，并在 warnings 中说明原因。"
+      ].join("\n");
+      const response = await fetch(`${DEEPSEEK_API_BASE}/responses`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${key}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "deepseek-flash",
+          reasoning: {effort: "none"},
+          max_output_tokens: 2200,
+          instructions: "你是谨慎的食物营养估算助手。只依据图片中可见内容估算，不虚构不可见食物。",
+          input: [{
+            role: "user",
+            content: [
+              {type: "input_text", text: prompt},
+              {type: "input_image", file_id: fileId}
+            ]
+          }],
+          text: {
+            format: {
+              type: "json_schema",
+              name: "meal_nutrition",
+              schema: MEAL_NUTRITION_SCHEMA
+            }
+          }
+        })
+      });
+      if (!response.ok) throw await deepseekError(response);
+      const payload = await response.json();
+      const text = extractResponseText(payload);
+      if (!text) throw new Error("DeepSeek 没有返回可读的识别结果");
+      let parsed;
+      try {
+        parsed = JSON.parse(text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+      } catch (error) {
+        throw new Error("DeepSeek 返回格式异常，请重新拍一张更清晰的照片");
+      }
+      return normalizeVisionResult(parsed);
+    }
+
+    function scaledVisionItem(item) {
+      const factor = item.baseGrams > 0 ? Number(item.grams) / item.baseGrams : 0;
+      return {
+        ...item,
+        kcal: item.baseKcal * factor,
+        p: item.baseP * factor,
+        c: item.baseC * factor,
+        f: item.baseF * factor
+      };
+    }
+
+    function visionTotals(items = pendingVisionItems) {
+      return items.map(scaledVisionItem).reduce((total, item) => ({
+        kcal: total.kcal + item.kcal,
+        p: total.p + item.p,
+        c: total.c + item.c,
+        f: total.f + item.f
+      }), {kcal:0,p:0,c:0,f:0});
+    }
+
+    function visionRatio(total = visionTotals()) {
+      const energy = total.p * 4 + total.c * 4 + total.f * 9;
+      if (!energy) return "蛋白 0% · 碳水 0% · 脂肪 0%";
+      return `蛋白 ${Math.round(total.p * 4 / energy * 100)}% · 碳水 ${Math.round(total.c * 4 / energy * 100)}% · 脂肪 ${Math.round(total.f * 9 / energy * 100)}%`;
+    }
+
+    function renderVisionResult(result) {
+      pendingVisionItems = result.items;
+      const container = document.getElementById("visionResult");
+      if (!pendingVisionItems.length) {
+        container.innerHTML = "";
+        return;
+      }
+      const total = visionTotals();
+      container.innerHTML = `
+        <div class="ai-result">
+          <div class="ai-result-head">
+            <div>
+              <strong>识别结果</strong>
+              <p>${escapeHtml(result.summary)}</p>
+            </div>
+            <span class="ai-confidence">可修改</span>
+          </div>
+          ${pendingVisionItems.map((item, index) => {
+            const current = scaledVisionItem(item);
+            const label = {high:"高可信", medium:"中等可信", low:"仅供参考"}[item.confidence];
+            return `
+              <div class="ai-item">
+                <div>
+                  <strong>${escapeHtml(item.name)}</strong>
+                  <small>${Math.round(current.kcal)} kcal · 蛋白 ${round(current.p)}g · 碳水 ${round(current.c)}g · 脂肪 ${round(current.f)}g · ${label}</small>
+                </div>
+                <input type="number" min="1" max="3000" step="1" value="${round(item.grams)}" data-ai-grams="${index}" aria-label="${escapeHtml(item.name)}克数">
+                <button class="ai-remove" type="button" data-ai-remove="${index}" aria-label="移除${escapeHtml(item.name)}">×</button>
+              </div>
+            `;
+          }).join("")}
+          <div class="ai-total">
+            <span>合计 <strong id="visionKcal">${Math.round(total.kcal)}</strong> kcal</span>
+            <span id="visionRatio">${visionRatio(total)}</span>
+          </div>
+          <div class="ai-photo-tools">
+            <button class="btn primary" id="confirmVisionBtn" type="button">确认并加入今天</button>
+            <button class="btn ghost" id="cancelVisionBtn" type="button">取消</button>
+          </div>
+          <div class="ai-disclaimer">${result.warnings.length ? `注意：${escapeHtml(result.warnings.join("；"))}。` : ""}照片估算会有误差，请在确认前修改份量。</div>
+        </div>
+      `;
+    }
+
+    function updateVisionFromInput(input) {
+      const index = Number(input.dataset.aiGrams);
+      const item = pendingVisionItems[index];
+      if (!item) return;
+      item.grams = Math.max(1, Number(input.value) || 1);
+      const current = scaledVisionItem(item);
+      const row = input.closest(".ai-item");
+      const meta = row.querySelector("small");
+      if (meta) {
+        meta.textContent = `${Math.round(current.kcal)} kcal · 蛋白 ${round(current.p)}g · 碳水 ${round(current.c)}g · 脂肪 ${round(current.f)}g · 已手动调整`;
+      }
+      const total = visionTotals();
+      setText("visionKcal", Math.round(total.kcal));
+      setText("visionRatio", visionRatio(total));
+    }
+
+    function clearVisionResult(message = "") {
+      pendingVisionItems = [];
+      document.getElementById("visionResult").innerHTML = "";
+      if (message) setVisionStatus(message);
+    }
+
+    async function recognizeSelectedPhoto() {
+      if (visionBusy) return;
+      const key = getDeepseekKey();
+      if (!key) {
+        setVisionStatus("还没有 DeepSeek 密钥。请到“设置”中填写后再识别。", "warn");
+        toast("请先在设置中填写 DeepSeek API Key");
+        return;
+      }
+      const input = document.getElementById("photoInput");
+      const file = input.files[0];
+      if (!file || !file.type.startsWith("image/")) {
+        setVisionStatus("请先选择或拍摄一张饭菜照片。", "warn");
+        return;
+      }
+      const button = document.getElementById("recognizePhotoBtn");
+      let fileId = "";
+      visionBusy = true;
+      button.disabled = true;
+      button.textContent = "正在识别…";
+      clearVisionResult();
+      setVisionStatus("正在压缩照片并上传到 DeepSeek…");
+      try {
+        const blob = await compressVisionImage(file);
+        fileId = await uploadVisionImage(blob, key);
+        setVisionStatus("DeepSeek 正在分析食物、份量和营养…");
+        const result = await analyzeMealImage(fileId, key);
+        if (!result.items.length) {
+          const reason = result.warnings.join("；") || "没有清楚识别到食物";
+          setVisionStatus(`这次没有识别出可记录的食物：${reason}`, "warn");
+          return;
+        }
+        renderVisionResult(result);
+        setVisionStatus("识别完成。请检查食物和克数，确认后再加入今天。", "good");
+      } catch (error) {
+        setVisionStatus(error.message || "照片识别失败，请稍后重试", "warn");
+      } finally {
+        await deleteVisionImage(fileId, key);
+        visionBusy = false;
+        button.disabled = false;
+        button.textContent = "用 DeepSeek 识别营养";
+      }
+    }
+
+    function confirmVisionItems() {
+      const items = pendingVisionItems.map(scaledVisionItem).filter(item => item.grams > 0);
+      if (!items.length) {
+        toast("没有可加入的食物");
+        return;
+      }
+      const meal = document.getElementById("photoMeal").value;
+      items.forEach((item, index) => {
+        const per100 = item.grams > 0 ? 100 / item.grams : 0;
+        const custom = state.customFoods.find(food => food.name === item.name && food.category === "AI识别");
+        if (custom) {
+          Object.assign(custom, {
+            kcal: round(item.kcal * per100),
+            p: round(item.p * per100),
+            c: round(item.c * per100),
+            f: round(item.f * per100),
+            highPurine: item.highPurine
+          });
+        } else if (!foodByName(item.name)) {
+          state.customFoods.push({
+            name: item.name,
+            kcal: round(item.kcal * per100),
+            p: round(item.p * per100),
+            c: round(item.c * per100),
+            f: round(item.f * per100),
+            highPurine: item.highPurine,
+            category: "AI识别"
+          });
+        }
+        state.logs.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${index}-${Math.random()}`,
+          date: currentDate,
+          food: item.name,
+          meal,
+          grams: round(item.grams),
+          kcal: item.kcal,
+          p: item.p,
+          c: item.c,
+          f: item.f,
+          highPurine: item.highPurine,
+          source: "deepseek",
+          createdAt: Date.now() + index
+        });
+      });
+      saveState();
+      clearVisionResult();
+      document.getElementById("photoForm").reset();
+      renderAll();
+      setVisionStatus(`已将 ${items.length} 样食物加入今天。营养数据是照片估算值，可以继续修改或删除。`, "good");
+      toast(`已加入 ${items.length} 样食物`);
+    }
+
     function addPhoto(file) {
       if (!file || !file.type.startsWith("image/")) {
         toast("请选择图片文件");
@@ -2013,6 +2588,48 @@
       const file = document.getElementById("photoInput").files[0];
       addPhoto(file);
     });
+    document.getElementById("photoInput").addEventListener("change", event => {
+      const file = event.target.files[0];
+      clearVisionResult();
+      if (file) {
+        const keyReady = !!getDeepseekKey();
+        setVisionStatus(keyReady
+          ? `已选择“${file.name}”。点击“识别营养”开始分析。`
+          : "照片已选择。首次识别前，请先到“设置”填写 DeepSeek API Key。",
+          keyReady ? "" : "warn");
+      }
+    });
+    document.getElementById("recognizePhotoBtn").addEventListener("click", recognizeSelectedPhoto);
+    document.getElementById("visionResult").addEventListener("input", event => {
+      const input = event.target.closest("[data-ai-grams]");
+      if (input) updateVisionFromInput(input);
+    });
+    document.getElementById("visionResult").addEventListener("click", event => {
+      const remove = event.target.closest("[data-ai-remove]");
+      if (remove) {
+        pendingVisionItems.splice(Number(remove.dataset.aiRemove), 1);
+        if (!pendingVisionItems.length) {
+          clearVisionResult("识别结果已全部移除。");
+        } else {
+          renderVisionResult({
+            summary: "已根据照片估算这餐食物",
+            warnings: [],
+            items: pendingVisionItems
+          });
+        }
+        return;
+      }
+      if (event.target.closest("#confirmVisionBtn")) confirmVisionItems();
+      if (event.target.closest("#cancelVisionBtn")) clearVisionResult("已取消本次识别结果，照片没有加入记录。");
+    });
+    document.getElementById("saveDeepseekKeyBtn").addEventListener("click", saveDeepseekKey);
+    document.getElementById("clearDeepseekKeyBtn").addEventListener("click", clearDeepseekKey);
+    document.getElementById("deepseekApiKey").addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        saveDeepseekKey();
+      }
+    });
     document.getElementById("photoGallery").addEventListener("click", event => {
       const id = event.target.closest("[data-delete-photo]")?.dataset.deletePhoto;
       if (id) deletePhoto(id);
@@ -2108,6 +2725,7 @@
       });
     }
     populateSettings();
+    renderDeepseekKeyStatus();
     renderAll();
   </script>
 </body>
