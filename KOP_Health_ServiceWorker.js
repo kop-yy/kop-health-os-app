@@ -1,7 +1,8 @@
-const CACHE_NAME = "kop-health-os-v5";
+const CACHE_NAME = "kop-health-os-v6";
 const ASSETS = [
   "./",
-  "./KOP_Health_Tracker.html",
+  "./index.html",
+  "./KOP_Health_ServiceWorker.js",
   "./KOP_Health_Manifest.webmanifest",
   "./KOP_Health_Icon.png",
   "./KOP_Health_Icon.svg"
@@ -30,6 +31,6 @@ self.addEventListener("fetch", event => {
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
         return response;
       })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./KOP_Health_Tracker.html")))
+      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
   );
 });
