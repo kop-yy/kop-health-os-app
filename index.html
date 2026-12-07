@@ -440,6 +440,53 @@
     .food-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
     .food-kcal { font-weight: 800; color: var(--coral); white-space: nowrap; }
 
+    .quick-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .quick-chip {
+      border: 1px solid #c9dcd2;
+      border-radius: 999px;
+      background: #eef6f1;
+      color: var(--forest);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .quick-chip small { color: var(--muted); font-weight: 500; }
+
+    .calendar-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .calendar-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfcf9;
+      padding: 9px 4px;
+    }
+
+    .calendar-day.active {
+      background: var(--sage);
+      border-color: #bdd5c8;
+    }
+
+    .calendar-day strong { font-size: 12px; color: var(--ink); }
+    .calendar-day span { font-size: 9px; color: var(--muted); }
+    .calendar-dot { width: 5px; height: 5px; border-radius: 50%; background: #c7d0ca; }
+    .calendar-day.active .calendar-dot { background: var(--teal); }
+
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -745,6 +792,7 @@
           </div>
           <button class="btn primary" id="addFoodBtn" type="button">添加记录</button>
         </div>
+        <div class="quick-add-row" id="recentFoodChips"></div>
         <div class="status" id="smartStatus">记录第一样食物后，这里会显示今日缺口和提醒。</div>
       </article>
 
@@ -893,6 +941,7 @@
         <article class="card chart-card">
           <div class="label">每日热量</div>
           <div class="week-chart" id="weekChart"></div>
+          <div class="calendar-strip" id="weekCalendar"></div>
         </article>
         <article class="card">
           <div class="label">7 日均值</div>
@@ -1490,6 +1539,29 @@
       `).join("");
     }
 
+    function renderRecentFoods() {
+      const container = document.getElementById("recentFoodChips");
+      const seen = new Set();
+      const recent = [];
+      [...state.logs]
+        .sort((a,b) => b.createdAt - a.createdAt)
+        .forEach(item => {
+          if (!seen.has(item.food)) {
+            seen.add(item.food);
+            recent.push(item);
+          }
+        });
+      if (!recent.length) {
+        container.innerHTML = '<span class="note">最近吃过的食物会显示在这里，点一下即可复记。</span>';
+        return;
+      }
+      container.innerHTML = recent.slice(0, 8).map(item => `
+        <button class="quick-chip" data-recent-food="${escapeHtml(item.food)}" data-recent-grams="${item.grams}" data-recent-meal="${escapeHtml(item.meal)}" type="button">
+          ${escapeHtml(item.food)} <small>${round(item.grams)}g</small>
+        </button>
+      `).join("");
+    }
+
     function renderTrend() {
       const chart = document.getElementById("weekChart");
       const days = [];
@@ -1508,6 +1580,22 @@
             <div class="bar-value">${Math.round(day.kcal) || ""}</div>
             <div class="bar ${day.kcal > state.profile.targetCalories * 1.05 ? "over" : ""}" style="height:${height}px"></div>
             <div class="bar-day">${label}</div>
+          </div>
+        `;
+      }).join("");
+
+      const calendar = document.getElementById("weekCalendar");
+      calendar.innerHTML = daily.map(day => {
+        const date = new Date(`${day.date}T12:00:00`);
+        const weekday = ["日","一","二","三","四","五","六"][date.getDay()];
+        const active = day.kcal > 0 ||
+          (state.exercises || []).some(item => item.date === day.date) ||
+          (state.photos || []).some(item => item.date === day.date);
+        return `
+          <div class="calendar-day ${active ? "active" : ""}">
+            <strong>周${weekday}</strong>
+            <div class="calendar-dot"></div>
+            <span>${date.getMonth() + 1}/${date.getDate()}</span>
           </div>
         `;
       }).join("");
@@ -1563,6 +1651,7 @@
       populateExerciseSelect();
       renderProfile();
       renderToday();
+      renderRecentFoods();
       renderExercise();
       renderFoodTable();
       renderTrend();
@@ -1872,6 +1961,14 @@
     document.getElementById("addFoodBtn").addEventListener("click", addFood);
     document.getElementById("foodGrams").addEventListener("keydown", event => {
       if (event.key === "Enter") addFood();
+    });
+    document.getElementById("recentFoodChips").addEventListener("click", event => {
+      const chip = event.target.closest("[data-recent-food]");
+      if (!chip) return;
+      document.getElementById("foodSelect").value = chip.dataset.recentFood;
+      document.getElementById("foodGrams").value = chip.dataset.recentGrams;
+      document.getElementById("mealSelect").value = chip.dataset.recentMeal;
+      addFood();
     });
     document.getElementById("todayFoodList").addEventListener("click", event => {
       const id = event.target.closest("[data-delete]")?.dataset.delete;
