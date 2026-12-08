@@ -24,6 +24,10 @@
       --paper: #fbfaf5;
       --gold: #c39242;
       --coral: #d76550;
+      --blue: #527ba8;
+      --violet: #7667a8;
+      --peach: #eaa26f;
+      --mint: #58a58c;
       --line: #dfe4df;
       --white: #fff;
       --shadow: 0 16px 44px rgba(31, 59, 48, .10);
@@ -36,8 +40,10 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 95% -5%, rgba(195,146,66,.16), transparent 26%),
-        linear-gradient(145deg, #edf2ed 0%, #f8f5ec 52%, #eef4f0 100%);
+        radial-gradient(circle at 96% -4%, rgba(244,175,108,.28), transparent 25%),
+        radial-gradient(circle at -5% 24%, rgba(102,153,194,.18), transparent 24%),
+        radial-gradient(circle at 82% 58%, rgba(144,123,183,.10), transparent 28%),
+        linear-gradient(145deg, #edf4f0 0%, #faf4e9 48%, #edf1fa 100%);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
                    "Microsoft YaHei", sans-serif;
       min-height: 100vh;
@@ -53,8 +59,9 @@
       min-height: 268px;
       color: #fff;
       background:
-        radial-gradient(circle at 92% 12%, rgba(255,255,255,.13), transparent 24%),
-        linear-gradient(130deg, #133c30, #236655 70%, #2d7463);
+        radial-gradient(circle at 88% 8%, rgba(255,226,171,.20), transparent 24%),
+        radial-gradient(circle at 72% 100%, rgba(122,116,189,.28), transparent 32%),
+        linear-gradient(130deg, #133c30, #27715f 56%, #426f9e 100%);
       border-radius: 26px;
       position: relative;
       overflow: hidden;
@@ -464,6 +471,12 @@
       white-space: nowrap;
     }
 
+    .meal-badge.breakfast { color: #6e4a17; background: #f7dfb9; }
+    .meal-badge.lunch { color: #145e50; background: #cdece2; }
+    .meal-badge.dinner { color: #4d4a86; background: #e2ddf4; }
+    .meal-badge.pre { color: #8a3d35; background: #f7d7d1; }
+    .meal-badge.post { color: #355f87; background: #d6e8f6; }
+
     .food-name { font-weight: 750; }
     .food-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
     .food-kcal { font-weight: 800; color: var(--coral); white-space: nowrap; }
@@ -613,6 +626,12 @@
       background: rgba(255,255,255,.88);
     }
 
+    .ai-item.breakfast { border-left: 4px solid #e6ad5d; }
+    .ai-item.lunch { border-left: 4px solid #56a98d; }
+    .ai-item.dinner { border-left: 4px solid #8675bd; }
+    .ai-item.pre { border-left: 4px solid #db796d; }
+    .ai-item.post { border-left: 4px solid #6b96c2; }
+
     .ai-item strong { display: block; color: var(--ink); }
     .ai-item small { display: block; color: var(--muted); margin-top: 3px; line-height: 1.45; }
 
@@ -664,8 +683,18 @@
       padding: 20px;
       border-color: #cfdfd5;
       background:
-        radial-gradient(circle at 100% 0, rgba(195,146,66,.16), transparent 30%),
-        linear-gradient(150deg, #fdfcf7, #f5faf6);
+        radial-gradient(circle at 100% 0, rgba(234,162,111,.25), transparent 31%),
+        radial-gradient(circle at 0 100%, rgba(82,123,168,.15), transparent 28%),
+        linear-gradient(150deg, #fffdf7, #f2faf5 56%, #f5f1fb);
+      box-shadow: 0 18px 48px rgba(54, 91, 91, .10);
+    }
+
+    .quick-log-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 6px;
+      background: linear-gradient(90deg, #efb06e, #67b49a 38%, #6889bb 68%, #9a7fc0);
     }
 
     .quick-log-head {
@@ -727,23 +756,26 @@
 
     .quick-actions {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
       gap: 9px;
     }
 
     .quick-actions .btn { min-height: 50px; border-radius: 14px; }
-    .quick-actions .voice-btn { min-width: 106px; }
-
-    .voice-btn.listening {
-      color: #fff;
-      border-color: var(--coral);
-      background: var(--coral);
-      animation: voicePulse 1.2s ease-in-out infinite;
+    .quick-actions .btn.primary {
+      background: linear-gradient(120deg, #1b5947, #2e7e68 50%, #527ba8);
+      box-shadow: 0 10px 25px rgba(39,108,89,.19);
     }
 
-    @keyframes voicePulse {
-      50% { box-shadow: 0 0 0 7px rgba(215,101,80,.13); }
+    .keyboard-hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #5f6c76;
+      font-size: 12px;
+      line-height: 1.45;
     }
+
+    .keyboard-hint strong { color: var(--blue); }
 
     .example-chips {
       display: flex;
@@ -766,6 +798,10 @@
       font-weight: 700;
     }
 
+    .example-chip:nth-child(1) { color: #855218; background: #fff5df; border-color: #efdcb9; }
+    .example-chip:nth-child(2) { color: #176a58; background: #e7f7f0; border-color: #c9e8db; }
+    .example-chip:nth-child(3) { color: #625894; background: #f0edfb; border-color: #ddd6f2; }
+
     .quick-result:empty { display: none; }
 
     .meal-chart {
@@ -775,9 +811,11 @@
       align-items: center;
       margin: 15px 0 12px;
       padding: 15px;
-      border: 1px solid #d6e2da;
+      border: 1px solid #d1ddea;
       border-radius: 17px;
-      background: rgba(255,255,255,.9);
+      background:
+        radial-gradient(circle at 100% 0, rgba(132,171,201,.16), transparent 35%),
+        rgba(255,255,255,.92);
     }
 
     .meal-ring {
@@ -786,7 +824,7 @@
       height: 118px;
       border-radius: 50%;
       padding: 10px;
-      background: conic-gradient(#d89a54 var(--meal-progress), #e8eee9 var(--meal-progress) 360deg);
+      background: conic-gradient(#e7a75c 0deg, #5aaf94 var(--meal-progress), #eceff2 var(--meal-progress) 360deg);
     }
 
     .meal-ring-inner {
@@ -827,6 +865,38 @@
     .macro-track.p span { background: var(--coral); }
     .macro-track.c span { background: var(--teal); }
     .macro-track.f span { background: var(--gold); }
+
+    .quick-advice {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #ded9ed;
+      color: #4f5966;
+      background: linear-gradient(135deg, #f5f2fc, #eff8f4);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .quick-advice strong { color: var(--violet); }
+
+    #view-today > .grid-4 .card:nth-child(1) {
+      background: linear-gradient(145deg, #fffdf5, #fff3dd);
+      border-color: #efd9ae;
+    }
+
+    #view-today > .grid-4 .card:nth-child(2) {
+      background: linear-gradient(145deg, #fffafa, #fbe9e6);
+      border-color: #eed2cd;
+    }
+
+    #view-today > .grid-4 .card:nth-child(3) {
+      background: linear-gradient(145deg, #f6fcf9, #e8f5ef);
+      border-color: #cfe5db;
+    }
+
+    #view-today > .grid-4 .card:nth-child(4) {
+      background: linear-gradient(145deg, #faf9ff, #eeebf8);
+      border-color: #ded8ed;
+    }
 
     .advanced-panel {
       margin-top: 18px;
@@ -1050,7 +1120,6 @@
       .quick-log-head { display: block; }
       .source-pill { display: inline-block; margin-top: 9px; }
       .quick-actions { grid-template-columns: 1fr; }
-      .quick-actions .voice-btn { min-width: 0; }
       .meal-chart { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 13px; }
       .meal-ring { width: 98px; height: 98px; padding: 8px; }
       .meal-ring-inner strong { font-size: 21px; }
@@ -1119,17 +1188,17 @@
           <span class="source-pill" id="quickLogSource">本机优先</span>
         </div>
         <div class="quick-input-wrap">
-          <textarea class="quick-input" id="quickLogInput" rows="4" placeholder="例如：早餐两个鸡蛋、一杯牛奶、50克燕麦；午餐200克鸡胸肉和250克米饭。"></textarea>
+          <textarea class="quick-input" id="quickLogInput" rows="5" placeholder="例如：早餐两个鸡蛋和50克燕麦；午餐200克鸡胸肉、250克米饭；晚餐一份西兰花和100克牛肉。"></textarea>
+          <div class="keyboard-hint"><strong>一句话记录：</strong>点输入框后，可直接使用 iPhone 键盘上的麦克风说话。</div>
           <div class="example-chips" id="exampleChips">
             <button class="example-chip" type="button" data-example="早餐两个鸡蛋、250毫升牛奶、50克燕麦">早餐示例</button>
             <button class="example-chip" type="button" data-example="午餐200克鸡胸肉、250克米饭、300克西兰花">午餐示例</button>
-            <button class="example-chip" type="button" data-example="今天吃了两个鸡蛋、一根香蕉和一杯酸奶">口语示例</button>
+            <button class="example-chip" type="button" data-example="早餐2个鸡蛋，午餐200克米饭和150克鸡胸肉，晚餐一份西兰花和100克牛肉">三餐示例</button>
           </div>
           <div class="quick-actions">
-            <button class="btn primary" id="analyzeTextBtn" type="button">生成热量图</button>
-            <button class="btn ghost voice-btn" id="voiceInputBtn" type="button">🎙 语音说</button>
+            <button class="btn primary" id="analyzeTextBtn" type="button">分析并生成图表</button>
           </div>
-          <div class="status" id="quickLogStatus">可以打字，也可以说“两个鸡蛋、200克米饭”。图片和精确录入已收进下方“更多记录方式”。</div>
+          <div class="status" id="quickLogStatus">写明“早餐、午餐、晚餐”会分别归类；克、毫升、碗、份和个会使用不同的份量规则。</div>
         </div>
         <div class="quick-result" id="quickLogResult" aria-live="polite"></div>
       </article>
@@ -1239,7 +1308,7 @@
               <div class="field">
                 <label for="mealSelect">餐次</label>
                 <select id="mealSelect">
-                  <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
+                  <option>早餐</option><option>午餐</option><option>晚餐</option><option>练前</option><option>练后</option><option>其他</option>
                 </select>
               </div>
               <button class="btn primary" id="addFoodBtn" type="button">添加记录</button>
@@ -1261,7 +1330,7 @@
               <div class="field">
                 <label for="photoMeal">餐次</label>
                 <select id="photoMeal">
-                  <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
+                  <option>早餐</option><option>午餐</option><option>晚餐</option><option>练前</option><option>练后</option><option>其他</option>
                 </select>
               </div>
               <div class="field">
@@ -1444,11 +1513,11 @@
           <div class="field"><button class="btn ghost" id="clearDeepseekKeyBtn" type="button">删除密钥</button></div>
           <div class="field full">
             <div class="api-key-status" id="deepseekKeyStatus">
-              <span>尚未设置。识别照片前需要填写密钥。</span>
+              <span>尚未设置。常见饮食可使用本机识别，复杂描述和照片需要密钥。</span>
             </div>
           </div>
         </div>
-        <p class="note">没有密钥时，KOP 会用本机食物库识别常见食物。填写密钥后，更口语、更复杂的饮食描述可以交给 DeepSeek 分析；只有你主动点击“生成热量图”或识别照片时才会发送对应内容。识别可能产生少量费用，不要把密钥发给其他人。</p>
+        <p class="note">没有密钥时，KOP 会用本机食物库识别常见食物。填写密钥后，更口语、更复杂的饮食描述可以交给 DeepSeek 分析；只有你主动点击“分析并生成图表”或识别照片时才会发送对应内容。识别可能产生少量费用，不要把密钥发给其他人。</p>
       </article>
 
       <div class="section-title"><h2>添加自定义食物</h2><span>按包装营养标签填写每100克</span></div>
@@ -1510,6 +1579,14 @@
       required: ["meal_summary", "items", "warnings"],
       additionalProperties: false
     };
+    const TEXT_MEAL_NUTRITION_SCHEMA = JSON.parse(JSON.stringify(MEAL_NUTRITION_SCHEMA));
+    TEXT_MEAL_NUTRITION_SCHEMA.properties.items.maxItems = 20;
+    TEXT_MEAL_NUTRITION_SCHEMA.properties.items.items.properties.meal = {
+      type: "string",
+      enum: ["早餐", "午餐", "晚餐", "练前", "练后", "其他"]
+    };
+    TEXT_MEAL_NUTRITION_SCHEMA.properties.items.items.properties.portion_basis = {type: "string"};
+    TEXT_MEAL_NUTRITION_SCHEMA.properties.items.items.required.push("meal", "portion_basis");
     const BASE_FOODS = [
       ["鸡胸肉（生）",120,23,0,2.5,false,"肉蛋水产"],
       ["去皮鸡腿肉（生）",145,19,0,7.5,false,"肉蛋水产"],
@@ -1835,7 +1912,7 @@
     }
     function findQuantity(text, preference = "last") {
       const matches = Array.from(String(text || "").matchAll(
-        /(\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百半]+)\s*(千克|公斤|kg|克|g|毫升|ml|杯|碗|个|只|颗|枚|根|片|大勺|小勺|勺|份|罐|听|盒|包|瓶|块|串|把)?/gi
+        /(\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百半]+)\s*(千克|公斤|kg|斤|克|g|毫升|ml|杯|碗|个|只|颗|枚|根|片|大勺|小勺|勺|份|罐|听|盒|包|瓶|块|串|把)?/gi
       ));
       if (!matches.length) return null;
       const match = preference === "first" ? matches[0] : matches[matches.length - 1];
@@ -1868,20 +1945,38 @@
       if (/香蕉|苹果|橙子|猕猴桃|牛油果/.test(label)) return pieceWeightFor(label);
       return 100;
     }
+    function servingWeightFor(label) {
+      if (/米饭|糙米|藜麦|荞麦面/.test(label)) return 180;
+      if (/鸡|牛|猪|鱼|虾|肉|豆腐/.test(label)) return 150;
+      if (/西兰花|菜花|白菜|菠菜|生菜|芹菜|西葫芦|青椒|香菇|金针菇/.test(label)) return 200;
+      if (/牛奶|豆浆|酸奶|咖啡|茶/.test(label)) return 250;
+      if (/苹果|橙子|梨|香蕉|桃|牛油果|红薯|玉米/.test(label)) return 180;
+      return 100;
+    }
     function gramsFromQuantity(label, quantity) {
-      if (!quantity) return {grams: defaultGramsFor(label), estimated: true};
+      if (!quantity) {
+        const grams = defaultGramsFor(label);
+        return {grams, estimated: true, basis: `按常见份量估算为 ${round(grams)}g`};
+      }
       const {amount, unit} = quantity;
       const directGramUnits = ["克", "g"];
       const liquidUnits = ["毫升", "ml"];
       if (unit === "千克" || unit === "公斤" || unit === "kg") {
-        return {grams: amount * 1000, estimated: false};
+        return {grams: amount * 1000, estimated: false, basis: `明确为 ${round(amount)}kg`};
+      }
+      if (unit === "斤") {
+        return {grams: amount * 500, estimated: false, basis: `明确为 ${round(amount)}斤`};
       }
       if (directGramUnits.includes(unit) || liquidUnits.includes(unit)) {
-        return {grams: amount, estimated: false};
+        return {grams: amount, estimated: false, basis: `明确为 ${round(amount)}${unit}`};
       }
       if (!unit) {
-        if (amount >= 20) return {grams: amount, estimated: false};
-        return {grams: amount * pieceWeightFor(label), estimated: true};
+        if (amount >= 20) return {grams: amount, estimated: false, basis: `按 ${round(amount)}g 处理`};
+        return {
+          grams: amount * pieceWeightFor(label),
+          estimated: true,
+          basis: `按 ${round(amount)} 个、每个约 ${pieceWeightFor(label)}g 估算`
+        };
       }
       const unitWeights = {
         "杯": /牛奶|豆浆|酸奶|咖啡|茶/.test(label) ? 250 : 220,
@@ -1895,7 +1990,7 @@
         "大勺": /蛋白粉/.test(label) ? 30 : /油|花生酱/.test(label) ? 10 : 15,
         "小勺": 5,
         "勺": /蛋白粉/.test(label) ? 30 : /油|花生酱/.test(label) ? 10 : 15,
-        "份": 100,
+        "份": servingWeightFor(label),
         "罐": /可乐|茶|咖啡|电解质水/.test(label) ? 330 : 250,
         "听": /可乐|茶|咖啡|电解质水/.test(label) ? 330 : 250,
         "盒": /牛奶|酸奶|豆浆/.test(label) ? 250 : 180,
@@ -1905,14 +2000,18 @@
         "串": 100,
         "把": 30
       };
-      return {grams: amount * (unitWeights[unit] || 100), estimated: true};
+      const unitWeight = unitWeights[unit] || 100;
+      return {
+        grams: amount * unitWeight,
+        estimated: true,
+        basis: `${round(amount)}${unit}，按每${unit}约 ${unitWeight}g 估算`
+      };
     }
-    function localParseFoodText(text) {
-      const source = String(text || "").toLowerCase();
+    function findFoodMatches(source) {
       const aliases = getFoodAliasMap();
       const matches = [];
       aliases.forEach((foodName, alias) => {
-        if (!alias || !aliases.has(alias)) return;
+        if (!alias) return;
         let from = 0;
         while (from < source.length) {
           const index = source.indexOf(alias.toLowerCase(), from);
@@ -1927,17 +2026,41 @@
         if (selected.some(item => match.index < item.end && match.end > item.index)) return;
         selected.push(match);
       });
-      const items = selected.map((match, index) => {
+      return selected;
+    }
+    function mealSectionsFromText(text) {
+      const source = String(text || "").trim();
+      const cuePattern = /(早餐|早饭|早上|早晨|午餐|午饭|中午|晚餐|晚饭|晚上|夜里|练前|练后)/g;
+      const cues = Array.from(source.matchAll(cuePattern));
+      if (!cues.length) return [{meal: inferMeal(source), text: source}];
+      const sections = [];
+      if (cues[0].index > 0) {
+        const intro = source.slice(0, cues[0].index).trim();
+        if (intro) sections.push({meal: inferMeal(cues[0][1]), text: intro});
+      }
+      cues.forEach((cue, index) => {
+        const nextIndex = index + 1 < cues.length ? cues[index + 1].index : source.length;
+        sections.push({
+          meal: inferMeal(cue[1]),
+          text: source.slice(cue.index + cue[0].length, nextIndex).trim()
+        });
+      });
+      return sections.filter(section => section.text);
+    }
+    function parseFoodSection(sourceText, meal) {
+      const source = sourceText.toLowerCase();
+      const selected = findFoodMatches(source);
+      return selected.map((match, index) => {
         const previousEnd = index ? selected[index - 1].end : 0;
         const nextStart = index + 1 < selected.length ? selected[index + 1].index : source.length;
-        const segmentBreak = /[，,、；;。\n]|还有|以及|加上|和|及/;
+        const segmentBreak = /[，,、；;。\n]|还有|以及|加上|和|及|加/;
         const beforeRaw = source.slice(Math.max(previousEnd, match.index - 18), match.index);
         const afterRaw = source.slice(match.end, Math.min(nextStart, match.end + 18));
         const before = beforeRaw.split(segmentBreak).pop();
         const after = afterRaw.split(segmentBreak)[0];
         const quantity = findQuantity(after, "first") || findQuantity(before, "last");
         const label = cleanFoodLabel(match.alias || match.foodName);
-        const {grams, estimated} = gramsFromQuantity(label, quantity);
+        const {grams, estimated, basis} = gramsFromQuantity(label, quantity);
         const food = foodByName(match.foodName);
         if (!food || grams <= 0) return null;
         const factor = grams / 100;
@@ -1950,17 +2073,25 @@
           baseF: food.f * factor,
           grams,
           confidence: estimated ? "medium" : "high",
-          highPurine: !!food.highPurine
+          highPurine: !!food.highPurine,
+          meal,
+          basis,
+          category: food.category
         };
-      }).filter(Boolean).slice(0, 12);
+      }).filter(Boolean);
+    }
+    function localParseFoodText(text) {
+      const sections = mealSectionsFromText(text);
+      const items = sections.flatMap(section => parseFoodSection(section.text, section.meal)).slice(0, 20);
+      const mealCount = new Set(items.map(item => item.meal)).size;
       const warnings = [];
       if (!items.length) {
         warnings.push("没有匹配到本机食物库中的食物，请换一种说法或到“更多”添加自定义食物");
       } else if (items.some(item => item.confidence !== "high")) {
-        warnings.push("部分份量是按常见大小估算的，请在加入前检查克数");
+        warnings.push("带“份、碗、杯、个”的份量是估算，已标明依据，可在加入前修改克数");
       }
       return {
-        summary: items.length ? `从本机食物库识别出 ${items.length} 样食物` : "没有识别出可用食物",
+        summary: items.length ? `识别出 ${items.length} 样食物${mealCount > 1 ? `，分为 ${mealCount} 个餐次` : ""}` : "没有识别出可用食物",
         warnings,
         items,
         source: "local"
@@ -2025,8 +2156,6 @@
     let visionBusy = false;
     let pendingQuickItems = [];
     let quickBusy = false;
-    let speechRecognition = null;
-    let speechListening = false;
 
     function populateFoodSelect() {
       const select = document.getElementById("foodSelect");
@@ -2463,14 +2592,42 @@
     function inferMeal(text = "") {
       if (/早餐|早上|早饭/.test(text)) return "早餐";
       if (/午餐|中午|午饭/.test(text)) return "午餐";
-      if (/晚餐|晚上|晚饭/.test(text)) return "其他";
+      if (/晚餐|晚上|晚饭|夜里/.test(text)) return "晚餐";
       if (/练前/.test(text)) return "练前";
       if (/练后/.test(text)) return "练后";
       const hour = new Date().getHours();
       if (hour < 11) return "早餐";
       if (hour < 15) return "午餐";
       if (hour < 19) return "练前";
-      return "其他";
+      return "晚餐";
+    }
+    function mealClass(meal) {
+      return {"早餐":"breakfast","午餐":"lunch","晚餐":"dinner","练前":"pre","练后":"post"}[meal] || "";
+    }
+    function buildMealAdvice(items, total) {
+      const names = items.map(item => item.name).join("、");
+      const meals = [...new Set(items.map(item => item.meal).filter(Boolean))];
+      const advice = [];
+      const hasVegetable = /西兰花|菜花|白菜|卷心菜|西葫芦|芹菜|菠菜|生菜|番茄|黄瓜|青椒|香菇|金针菇|茄子|芦笋|冬瓜|南瓜|蔬菜/.test(names);
+      const hasProtein = /鸡|牛|猪|羊|鸭|鱼|虾|鸡蛋|蛋清|豆腐|酸奶|牛奶|蛋白粉/.test(names);
+      const highPurineCount = items.filter(item => item.highPurine).length;
+      const proteinFloor = meals.length > 1 ? state.profile.targetProtein * .7 : Math.max(25, state.profile.targetProtein * .2);
+      if (!hasProtein || total.p < proteinFloor) {
+        advice.push("蛋白质偏少，下一餐可补鸡蛋、鸡胸、鱼、豆腐或无糖酸奶。");
+      }
+      if (!hasVegetable) {
+        advice.push("这一组食物里没有记录到蔬菜，可补一份约 150～200g 的绿叶菜或十字花科蔬菜。");
+      }
+      if (highPurineCount >= 2) {
+        advice.push("牛肉、鱼虾等高嘌呤来源较多，下一餐优先奶类、鸡蛋或鸡肉，并注意喝水。");
+      }
+      if (total.kcal > state.profile.targetCalories * 1.05) {
+        advice.push("已超过全天热量目标，不建议极端节食，下一餐回到高蛋白、多蔬菜的结构即可。");
+      }
+      if (!advice.length) {
+        advice.push("蛋白质、主食和蔬菜搭配较完整；份量估算项可在加入前再核对一次。");
+      }
+      return advice.slice(0, 3);
     }
     function renderQuickResult(result) {
       pendingQuickItems = result.items || [];
@@ -2487,11 +2644,13 @@
         ["碳水", total.c, state.profile.targetCarbs, "c"],
         ["脂肪", total.f, state.profile.targetFat, "f"]
       ];
+      const meals = [...new Set(pendingQuickItems.map(item => item.meal).filter(Boolean))];
+      const advice = buildMealAdvice(pendingQuickItems, total);
       container.innerHTML = `
         <div class="ai-result">
           <div class="ai-result-head">
             <div>
-              <strong>已生成热量图</strong>
+              <strong>已生成营养图</strong>
               <p>${escapeHtml(result.summary || "请检查食物和克数")} · ${result.source === "deepseek" ? "智能识别" : "本机识别"}</p>
             </div>
             <span class="ai-confidence">可修改</span>
@@ -2516,10 +2675,11 @@
             const current = quickScaledItem(item);
             const confidence = item.confidence === "high" ? "份量明确" : "份量为估算";
             return `
-              <div class="ai-item">
+              <div class="ai-item ${mealClass(item.meal)}">
                 <div>
-                  <strong>${escapeHtml(item.name)}</strong>
+                  <strong><span class="meal-badge ${mealClass(item.meal)}">${escapeHtml(item.meal || "未分餐")}</span> ${escapeHtml(item.name)}</strong>
                   <small>${Math.round(current.kcal)} kcal · 蛋白 ${round(current.p)}g · 碳水 ${round(current.c)}g · 脂肪 ${round(current.f)}g · ${confidence}</small>
+                  <small>${escapeHtml(item.basis || "按常见份量估算")}</small>
                 </div>
                 <input type="number" min="1" max="3000" step="1" value="${round(item.grams)}" data-quick-grams="${index}" aria-label="${escapeHtml(item.name)}克数">
                 <button class="ai-remove" type="button" data-quick-remove="${index}" aria-label="移除${escapeHtml(item.name)}">×</button>
@@ -2527,9 +2687,10 @@
             `;
           }).join("")}
           <div class="ai-total">
-            <span>本餐合计 <strong id="quickKcal">${Math.round(total.kcal)}</strong> kcal</span>
-            <span>${inferMeal(document.getElementById("quickLogInput").value)}</span>
+            <span>${meals.length > 1 ? "描述合计" : "本餐合计"} <strong id="quickKcal">${Math.round(total.kcal)}</strong> kcal</span>
+            <span>${meals.length ? escapeHtml(meals.join(" · ")) : inferMeal(document.getElementById("quickLogInput").value)}</span>
           </div>
+          <div class="quick-advice"><strong>给你的建议：</strong>${escapeHtml(advice.join(" "))}</div>
           <div class="ai-photo-tools">
             <button class="btn primary" id="confirmQuickBtn" type="button">确认并加入今天</button>
             <button class="btn ghost" id="cancelQuickBtn" type="button">取消</button>
@@ -2560,11 +2721,13 @@
       const prompt = [
         "请把这段中文饮食描述拆分成实际吃过的食物、可食用克数和营养。",
         `用户描述：${text}`,
+        "必须保留早餐、午餐、晚餐、练前、练后的餐次边界；同一句话中出现多个餐次时，每项食物分别标记所属 meal，绝不能全部归为早餐。",
         "优先使用描述中明确给出的克数或毫升数；没有明确份量时按常见中式餐份估算，并标记中等或低可信。",
+        "在 portion_basis 中说明份量依据，例如“明确为200克”“1碗，按每碗约180克估算”“1份，按常见每份150克估算”。",
         "饮品毫升可以近似按克计算。包含烹调油、酱汁或常见配料时，估算其实际摄入量。",
         "热量单位为 kcal，蛋白质、碳水、脂肪单位为 g；每项营养必须对应该项的估算克数。",
         "判断是否属于高嘌呤食物，例如动物内脏、红肉、虾、贝类、多数鱼类、浓肉汤和酵母提取物。",
-        "不要虚构用户没有提到的额外食物；最多返回 12 项。"
+        "不要虚构用户没有提到的额外食物；最多返回 20 项。"
       ].join("\n");
       const response = await fetch(`${DEEPSEEK_API_BASE}/responses`, {
         method: "POST",
@@ -2584,8 +2747,8 @@
           text: {
             format: {
               type: "json_schema",
-              name: "meal_nutrition",
-              schema: MEAL_NUTRITION_SCHEMA
+              name: "meal_text_nutrition",
+              schema: TEXT_MEAL_NUTRITION_SCHEMA
             }
           }
         })
@@ -2601,6 +2764,9 @@
         throw new Error("智能识别结果格式异常");
       }
       const result = normalizeVisionResult(parsed);
+      result.items.forEach(item => {
+        if (!item.meal) item.meal = inferMeal(text);
+      });
       return {...result, source: "deepseek"};
     }
     async function analyzeQuickText() {
@@ -2650,7 +2816,15 @@
         return;
       }
       const sourceText = document.getElementById("quickLogInput").value;
-      const meal = inferMeal(sourceText);
+      const fallbackMeal = inferMeal(sourceText);
+      const meals = [...new Set(items.map(item => item.meal || fallbackMeal))];
+      const nutritionTotal = items.reduce((total, item) => ({
+        kcal: total.kcal + item.kcal,
+        p: total.p + item.p,
+        c: total.c + item.c,
+        f: total.f + item.f
+      }), {kcal:0,p:0,c:0,f:0});
+      const advice = buildMealAdvice(items, nutritionTotal);
       items.forEach((item, index) => {
         const per100 = item.grams > 0 ? 100 / item.grams : 0;
         if (!foodByName(item.name)) {
@@ -2679,7 +2853,7 @@
           id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${index}-${Math.random()}`,
           date: currentDate,
           food: item.name,
-          meal,
+          meal: item.meal || fallbackMeal,
           grams: round(item.grams),
           kcal: item.kcal,
           p: item.p,
@@ -2694,57 +2868,10 @@
       const total = items.reduce((sum, item) => sum + item.kcal, 0);
       clearQuickResult();
       document.getElementById("quickLogInput").value = "";
-      document.getElementById("analyzeTextBtn").textContent = "生成热量图";
+      document.getElementById("analyzeTextBtn").textContent = "分析并生成图表";
       renderAll();
-      setQuickStatus(`已加入${meal}，共 ${items.length} 样、约 ${Math.round(total)} kcal。可以继续说下一餐。`, "good");
+      setQuickStatus(`已按${meals.join("、")}加入 ${items.length} 样食物，约 ${Math.round(total)} kcal。${advice[0]}`, "good");
       toast(`已记录 ${Math.round(total)} kcal`);
-    }
-    function startVoiceInput() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const button = document.getElementById("voiceInputBtn");
-      const input = document.getElementById("quickLogInput");
-      if (!SpeechRecognition) {
-        input.focus();
-        setQuickStatus("当前浏览器不能直接调用语音。键盘已经打开，请点键盘右下角的麦克风说“两个鸡蛋、200克米饭”。", "warn");
-        return;
-      }
-      if (speechListening && speechRecognition) {
-        speechRecognition.stop();
-        return;
-      }
-      speechRecognition = new SpeechRecognition();
-      speechRecognition.lang = "zh-CN";
-      speechRecognition.interimResults = true;
-      speechRecognition.continuous = false;
-      speechRecognition.onstart = () => {
-        speechListening = true;
-        button.classList.add("listening");
-        button.textContent = "正在听，点此结束";
-        setQuickStatus("请自然说出吃了什么，说完后会自动生成热量图。");
-      };
-      speechRecognition.onresult = event => {
-        const transcript = Array.from(event.results).map(item => item[0].transcript).join("");
-        input.value = transcript;
-      };
-      speechRecognition.onerror = event => {
-        const message = event.error === "not-allowed"
-          ? "没有麦克风权限。请在系统设置中允许 Safari 使用麦克风。"
-          : "这次没有听清。可以重试，或直接点键盘上的麦克风。";
-        setQuickStatus(message, "warn");
-      };
-      speechRecognition.onend = () => {
-        speechListening = false;
-        button.classList.remove("listening");
-        button.textContent = "🎙 语音说";
-        if (input.value.trim()) analyzeQuickText();
-      };
-      try {
-        speechRecognition.start();
-      } catch (error) {
-        button.classList.remove("listening");
-        button.textContent = "🎙 语音说";
-        setQuickStatus("语音启动失败，请改用键盘麦克风输入。", "warn");
-      }
     }
     function setupInstallHint() {
       const hint = document.getElementById("installHint");
@@ -2972,7 +3099,10 @@
             baseF: Math.max(0, Number(item.fat_g) || 0),
             grams: grams || 100,
             confidence: ["high", "medium", "low"].includes(item.confidence) ? item.confidence : "low",
-            highPurine: !!item.high_purine
+            highPurine: !!item.high_purine,
+            meal: ["早餐", "午餐", "晚餐", "练前", "练后", "其他"].includes(item.meal) ? item.meal : "",
+            basis: String(item.portion_basis || (item.confidence === "high" ? "文本中份量明确" : "按常见份量估算")).slice(0, 80),
+            category: ""
           };
         })
         .filter(item => item.baseGrams > 0 && item.baseKcal >= 0)
@@ -3454,7 +3584,6 @@
       button.addEventListener("click", () => showView(button.dataset.viewJump));
     });
     document.getElementById("analyzeTextBtn").addEventListener("click", analyzeQuickText);
-    document.getElementById("voiceInputBtn").addEventListener("click", startVoiceInput);
     document.getElementById("exampleChips").addEventListener("click", event => {
       const chip = event.target.closest("[data-example]");
       if (!chip) return;
@@ -3490,7 +3619,7 @@
       if (event.target.closest("#confirmQuickBtn")) confirmQuickItems();
       if (event.target.closest("#cancelQuickBtn")) {
         clearQuickResult("已取消本次结果，没有写入饮食记录。");
-        document.getElementById("analyzeTextBtn").textContent = "生成热量图";
+        document.getElementById("analyzeTextBtn").textContent = "分析并生成图表";
       }
     });
     document.getElementById("addFoodBtn").addEventListener("click", addFood);
