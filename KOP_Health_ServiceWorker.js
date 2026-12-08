@@ -1,4 +1,4 @@
-const CACHE_NAME = "kop-health-os-v8";
+const CACHE_NAME = "kop-health-os-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,13 +25,39 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
-  event.respondWith(
-    fetch(event.request)
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  if (event.request.mode === "navigate") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cachedPage = await cache.match("./index.html");
+      const networkUpdate = fetch(event.request)
+        .then(async response => {
+          if (response && response.ok) await cache.put("./index.html", response.clone());
+          return response;
+        })
+        .catch(() => null);
+      event.waitUntil(networkUpdate);
+      if (!cachedPage) return (await networkUpdate) || Response.error();
+      return Promise.race([
+        networkUpdate.then(response => response || cachedPage),
+        new Promise(resolve => setTimeout(() => resolve(cachedPage), 1800))
+      ]);
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(event.request);
+    const networkUpdate = fetch(event.request)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        if (response && response.ok) cache.put(event.request, response.clone());
         return response;
       })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
-  );
+      .catch(() => null);
+    event.waitUntil(networkUpdate);
+    return cached || (await networkUpdate) || Response.error();
+  })());
 });

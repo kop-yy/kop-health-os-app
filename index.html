@@ -141,6 +141,12 @@
       font-weight: 700;
     }
 
+    #networkBadge.offline {
+      color: #fff4df;
+      border-color: rgba(255,205,126,.5);
+      background: rgba(179,103,65,.38);
+    }
+
     .topbar::after {
       content: "";
       position: absolute;
@@ -1158,6 +1164,7 @@
             <span id="heroProtein">蛋白 0/170g</span>
             <span id="heroExercise">运动 0kcal</span>
             <span id="heroStreak">连续 0 天</span>
+            <span id="networkBadge">离线可用</span>
           </div>
         </div>
       </div>
@@ -2237,7 +2244,9 @@
       setText("heroProtein", `蛋白 ${Math.round(total.p)}/${p.targetProtein}g`);
       setText("heroExercise", `运动 ${Math.round(exerciseTotal.kcal)}kcal`);
       setText("heroStreak", `连续 ${loggingStreak()} 天`);
-      setText("quickLogSource", getDeepseekKey() ? "智能增强已开启" : "本机识别");
+      setText("quickLogSource", navigator.onLine === false
+        ? "离线本机识别"
+        : getDeepseekKey() ? "智能增强已开启" : "本机识别");
       const ringDegrees = pct(total.kcal, p.targetCalories + exerciseTotal.kcal) * 3.6;
       document.getElementById("heroRing").style.setProperty("--ring-progress", `${ringDegrees}deg`);
 
@@ -2786,7 +2795,7 @@
       setQuickStatus("正在拆分食物、份量和营养…");
       let result;
       const key = getDeepseekKey();
-      if (key) {
+      if (key && navigator.onLine !== false) {
         try {
           result = await analyzeMealTextWithDeepSeek(text, key);
         } catch (error) {
@@ -2798,16 +2807,19 @@
         }
       } else {
         result = localParseFoodText(text);
+        if (navigator.onLine === false) {
+          result.warnings = ["当前离线，已使用本机食物库分析", ...(result.warnings || [])];
+        }
       }
       if (!result.items.length) {
         setQuickStatus(result.warnings.join("；") || "没有识别出食物，请换一种说法。", "warn");
       } else {
         renderQuickResult(result);
-        setQuickStatus("热量图已生成。检查食物和克数后，点“确认并加入今天”。", "good");
+        setQuickStatus("营养图已生成。检查餐次、食物和份量依据后，点“确认并加入今天”。", "good");
       }
       quickBusy = false;
       button.disabled = false;
-      button.textContent = "重新计算热量图";
+      button.textContent = "重新分析这组饮食";
     }
     function confirmQuickItems() {
       const items = pendingQuickItems.map(quickScaledItem).filter(item => item.grams > 0);
@@ -2899,6 +2911,28 @@
         } catch (error) {}
       });
     }
+    function updateConnectivityStatus(notify = false) {
+      const online = navigator.onLine !== false;
+      const badge = document.getElementById("networkBadge");
+      if (badge) {
+        badge.textContent = online ? "在线 · 可智能分析" : "离线 · 本机可用";
+        badge.classList.toggle("offline", !online);
+      }
+      setText("quickLogSource", online
+        ? getDeepseekKey() ? "智能增强已开启" : "本机识别"
+        : "离线本机识别");
+      if (!online && notify) {
+        setQuickStatus("已进入离线模式：记录、历史、图表和常见食物分析仍可使用；智能增强与键盘语音听写是否可用取决于手机系统。", "warn");
+      }
+      if (online && notify) {
+        setQuickStatus("网络已恢复，复杂描述现在可以启用智能增强分析。", "good");
+      }
+    }
+    function setupConnectivity() {
+      window.addEventListener("online", () => updateConnectivityStatus(true));
+      window.addEventListener("offline", () => updateConnectivityStatus(true));
+      updateConnectivityStatus(false);
+    }
 
     function deleteLog(id) {
       state.logs = state.logs.filter(item => item.id !== id);
@@ -2975,7 +3009,7 @@
       }
       input.value = "";
       renderDeepseekKeyStatus();
-      setText("quickLogSource", "智能增强已开启");
+      setText("quickLogSource", navigator.onLine === false ? "离线本机识别" : "智能增强已开启");
       setVisionStatus("DeepSeek 密钥已保存在这台设备，可以识别文字和照片了。", "good");
       setQuickStatus("智能增强已开启。现在可以用更自然、更复杂的说法记录饮食。", "good");
       toast("DeepSeek 密钥已保存");
@@ -2987,7 +3021,7 @@
       } catch (error) {}
       document.getElementById("deepseekApiKey").value = "";
       renderDeepseekKeyStatus();
-      setText("quickLogSource", "本机识别");
+      setText("quickLogSource", navigator.onLine === false ? "离线本机识别" : "本机识别");
       setVisionStatus("DeepSeek 密钥已删除。照片仍可保存，但暂时不能自动识别。", "warn");
       setQuickStatus("智能增强已关闭，文字仍可使用本机食物库识别常见食物。", "warn");
       toast("DeepSeek 密钥已删除");
@@ -3816,6 +3850,7 @@
     populateSettings();
     renderDeepseekKeyStatus();
     setupInstallHint();
+    setupConnectivity();
     renderAll();
   </script>
 </body>
