@@ -1,4 +1,4 @@
-const CACHE_NAME = "kop-health-os-v9";
+const CACHE_NAME = "kop-health-os-v10";
 const ASSETS = [
   "./",
   "./index.html",

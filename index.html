@@ -884,6 +884,124 @@
 
     .quick-advice strong { color: var(--violet); }
 
+    .balance-card {
+      margin-top: 14px;
+      padding: 20px;
+      border-color: #d3dfeb;
+      background:
+        radial-gradient(circle at 100% 0, rgba(100,135,189,.15), transparent 30%),
+        radial-gradient(circle at 0 100%, rgba(90,175,148,.12), transparent 28%),
+        linear-gradient(145deg, #fffefb, #f6f9ff);
+      box-shadow: 0 16px 38px rgba(50,77,108,.08);
+    }
+
+    .balance-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .balance-kicker {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .balance-head h2 {
+      margin: 5px 0 0;
+      color: var(--forest);
+      font-size: 26px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .balance-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .balance-head p strong { color: var(--teal); }
+
+    .balance-fixed {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .balance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .balance-metric {
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.86);
+    }
+
+    .balance-metric > span { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .balance-metric strong {
+      margin: 7px 0;
+      color: var(--forest);
+      font-size: 24px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .balance-metric small { color: #7c8781; font-size: 9px; line-height: 1.35; }
+    .balance-metric.budget { background: linear-gradient(145deg, #fff9eb, #fff1d6); border-color: #edd9ad; }
+    .balance-metric.base { background: linear-gradient(145deg, #f7fbff, #eaf3fb); border-color: #cfdeeb; }
+    .balance-metric.exercise { background: linear-gradient(145deg, #fff8f6, #fbe9e5); border-color: #eed4ce; }
+    .balance-metric.burn { background: linear-gradient(145deg, #f7fcfa, #e5f5ee); border-color: #cee5da; }
+    .balance-metric.eaten { background: linear-gradient(145deg, #faf8ff, #efebf9); border-color: #ded6ed; }
+    .balance-metric.target { background: linear-gradient(145deg, #f6fcff, #e7f5f8); border-color: #cbe2e7; }
+    .balance-metric.deficit { background: linear-gradient(145deg, #fffaf2, #f9edd8); border-color: #ebd7b2; }
+    .balance-metric.week strong { font-size: 18px; }
+
+    .balance-status {
+      margin-top: 11px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      color: #4f5b56;
+      background: #f1f6f3;
+      border-left: 4px solid var(--teal);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .balance-status.warn { background: #fff4ee; border-color: var(--peach); }
+    .balance-status.good { background: #eef8f3; border-color: var(--mint); }
+
+    .balance-table-wrap {
+      margin-top: 13px;
+      padding: 12px 13px;
+      border: 1px solid #dae3e8;
+      border-radius: 14px;
+      background: rgba(255,255,255,.72);
+    }
+
+    .balance-table-title { margin-bottom: 9px; color: var(--forest); font-size: 12px; font-weight: 800; }
+    .balance-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .7fr));
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #dfe6e2;
+      color: #56625d;
+      font-size: 11px;
+      align-items: center;
+    }
+    .balance-row:last-child { border-bottom: 0; }
+    .balance-row.head { color: #7a8580; font-size: 9px; font-weight: 800; }
+    .balance-row strong { color: var(--forest); font-variant-numeric: tabular-nums; }
+
     #view-today > .grid-4 .card:nth-child(1) {
       background: linear-gradient(145deg, #fffdf5, #fff3dd);
       border-color: #efd9ae;
@@ -1130,6 +1248,11 @@
       .meal-ring { width: 98px; height: 98px; padding: 8px; }
       .meal-ring-inner strong { font-size: 21px; }
       .data-tools { grid-template-columns: 1fr; }
+      .balance-card { padding: 16px; }
+      .balance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .balance-metric { min-height: 104px; }
+      .balance-metric strong { font-size: 21px; }
+      .balance-row { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, .7fr)); font-size: 10px; }
       .settings-form { grid-template-columns: 1fr; }
       .brand-mark { width: 50px; height: 50px; flex-basis: 50px; font-size: 27px; border-radius: 15px; }
       .local-pill { display: none; }
@@ -1156,7 +1279,7 @@
         <div class="hero-orbit">
           <div class="energy-ring" id="heroRing">
             <div class="energy-ring-inner">
-              <strong id="heroRemaining">2300</strong>
+              <strong id="heroRemaining">2200</strong>
               <span>剩余可用热量</span>
             </div>
           </div>
@@ -1210,12 +1333,38 @@
         <div class="quick-result" id="quickLogResult" aria-live="polite"></div>
       </article>
 
+      <article class="card balance-card">
+        <div class="balance-head">
+          <div>
+            <span class="balance-kicker">第一阶段目标</span>
+            <h2><span id="goalStartWeight">99.4</span> → <span id="goalTargetWeight">91.0</span> kg</h2>
+            <p>已减 <strong id="goalLost">0.0</strong> kg · 还需 <strong id="goalRemaining">8.4</strong> kg</p>
+          </div>
+          <span class="balance-fixed">固定预算</span>
+        </div>
+        <div class="balance-grid">
+          <div class="balance-metric budget"><span>每日饮食预算</span><strong id="balanceBudget">2200</strong><small>kcal，不随运动加餐</small></div>
+          <div class="balance-metric base"><span>无训练预计消耗</span><strong id="balanceBaseline">2495</strong><small>按近期步数估算</small></div>
+          <div class="balance-metric exercise"><span>今日运动额外消耗</span><strong id="balanceExercise">0</strong><small>实际训练记录</small></div>
+          <div class="balance-metric burn"><span>预计总消耗</span><strong id="balanceBurn">2495</strong><small>日常＋实际运动</small></div>
+          <div class="balance-metric eaten"><span>截至现在已摄入</span><strong id="balanceEaten">0</strong><small>饮食记录合计</small></div>
+          <div class="balance-metric target"><span>每日目标缺口</span><strong id="balanceTargetDeficit">450</strong><small>建议平均范围</small></div>
+          <div class="balance-metric deficit"><span>截至现在实际缺口</span><strong id="balanceActualDeficit">—</strong><small>消耗−已摄入</small></div>
+          <div class="balance-metric week"><span>近7天累计缺口</span><strong id="balanceWeekly">0 / 0</strong><small id="balanceWeekDays">尚无完整记录</small></div>
+        </div>
+        <div class="balance-status" id="balanceStatus">记录饮食和运动后，这里会告诉你今天缺口是否在目标范围内。</div>
+        <div class="balance-table-wrap">
+          <div class="balance-table-title">训练与不训练的差别</div>
+          <div class="balance-table" id="balanceTrainingTable"></div>
+        </div>
+      </article>
+
       <div class="grid grid-4">
         <article class="card hero">
           <div class="label">今日热量</div>
-          <div class="metric"><span id="calEaten">0</span><small> / <span id="calTarget">2300</span> kcal</small></div>
+          <div class="metric"><span id="calEaten">0</span><small> / <span id="calTarget">2200</span> kcal</small></div>
           <div class="progress"><span id="calBar"></span></div>
-          <div class="note" id="calNote">还可以摄入 2300 kcal</div>
+          <div class="note" id="calNote">固定预算内还可以摄入 2200 kcal</div>
         </article>
         <article class="card">
           <div class="label">蛋白质</div>
@@ -1225,13 +1374,13 @@
         </article>
         <article class="card">
           <div class="label">碳水</div>
-          <div class="metric"><span id="carbEaten">0</span><small> / <span id="carbTarget">245</span> g</small></div>
+          <div class="metric"><span id="carbEaten">0</span><small> / <span id="carbTarget">235</span> g</small></div>
           <div class="progress gold"><span id="carbBar"></span></div>
           <div class="note" id="carbNote">主食集中在早餐、午餐和练前</div>
         </article>
         <article class="card">
           <div class="label">脂肪</div>
-          <div class="metric"><span id="fatEaten">0</span><small> / <span id="fatTarget">58</span> g</small></div>
+          <div class="metric"><span id="fatEaten">0</span><small> / <span id="fatTarget">65</span> g</small></div>
           <div class="progress gold"><span id="fatBar"></span></div>
           <div class="note" id="fatNote">控制烹调油和肥肉</div>
         </article>
@@ -1450,8 +1599,8 @@
       <div class="grid grid-3">
         <article class="card">
           <div class="label">能量结构</div>
-          <div class="metric"><span id="planCalories">2300</span><small> kcal</small></div>
-          <div class="note">基础代谢约 <strong id="planBmr">2010</strong> kcal；估算总消耗约 <strong id="planTdee">2900</strong> kcal。</div>
+          <div class="metric"><span id="planCalories">2200</span><small> kcal</small></div>
+          <div class="note">基础代谢约 <strong id="planBmr">2013</strong> kcal；无训练日常消耗约 <strong id="planTdee">2495</strong> kcal。运动另计，不增加饮食预算。</div>
         </article>
         <article class="card">
           <div class="label">每日蛋白质</div>
@@ -1460,21 +1609,20 @@
         </article>
         <article class="card">
           <div class="label">减重目标</div>
-          <div class="metric">0.5–0.8<small> kg/周</small></div>
-          <div class="note">若连续两周下降过快且疲劳，先增加 100–200 kcal。</div>
+          <div class="metric">0.4–0.5<small> kg/周</small></div>
+          <div class="note">每日目标缺口约450 kcal；若连续两周下降过快且疲劳，先增加100–200 kcal。</div>
         </article>
       </div>
-      <div class="section-title"><h2>你的固定进食结构</h2><span>练后只补水</span></div>
+      <div class="section-title"><h2>你的固定进食结构</h2><span>每日总预算约2200 kcal</span></div>
       <article class="card">
         <div class="table-wrap">
           <table>
             <thead><tr><th>时间</th><th>餐次</th><th>食物结构</th><th>目标</th></tr></thead>
             <tbody>
-              <tr><td>07:30</td><td>早餐</td><td>燕麦50g＋脱脂奶250ml＋希腊酸奶200g＋鸡蛋2个＋水果100g</td><td>45–50g蛋白</td></tr>
-              <tr><td>12:00</td><td>午餐</td><td>糙米饭250–300g＋瘦肉200–250g＋蔬菜400–500g＋油8–10g</td><td>65–75g蛋白</td></tr>
-              <tr><td>15:30</td><td>练前1</td><td>蛋白粉1勺＋香蕉100g</td><td>20–25g蛋白</td></tr>
-              <tr><td>17:00</td><td>练前2</td><td>蛋白粉1勺＋脱脂奶250ml＋低脂米饼1–2片</td><td>25–35g蛋白</td></tr>
-              <tr><td>19:30后</td><td>练后</td><td>只喝水或无糖电解质水，不再安排固体晚餐</td><td>0 kcal</td></tr>
+              <tr><td>早餐</td><td>早餐</td><td>蛋白质30–40g，搭配燕麦、鸡蛋、奶类或水果</td><td>约550–650 kcal</td></tr>
+              <tr><td>午餐</td><td>午餐</td><td>蛋白质50–65g，主食和蔬菜完整</td><td>约850–950 kcal</td></tr>
+              <tr><td>训练前</td><td>练前</td><td>易消化碳水＋蛋白质，例如香蕉＋蛋白粉</td><td>约300–450 kcal</td></tr>
+              <tr><td>弹性</td><td>其他</td><td>根据饥饿补充酸奶、水果或蔬菜</td><td>约200–400 kcal</td></tr>
             </tbody>
           </table>
         </div>
@@ -1500,8 +1648,11 @@
           <div class="field"><label for="sexInput">生理性别</label><select id="sexInput"><option value="male">男</option><option value="female">女</option></select></div>
           <div class="field"><label for="heightInput">身高 cm</label><input id="heightInput" type="number" min="120" max="230" step="0.1"></div>
           <div class="field"><label for="currentWeightInput">当前体重 kg</label><input id="currentWeightInput" type="number" min="30" max="250" step="0.1"></div>
-          <div class="field"><label for="trainingDaysInput">每周训练天数</label><input id="trainingDaysInput" type="number" min="0" max="7"></div>
-          <div class="field"><label for="calorieTargetInput">每日热量目标</label><input id="calorieTargetInput" type="number" min="1200" max="4500" step="10"></div>
+          <div class="field"><label for="goalWeightInput">第一阶段目标体重 kg</label><input id="goalWeightInput" type="number" min="40" max="250" step="0.1"></div>
+          <div class="field"><label for="avgStepsInput">平均每日步数</label><input id="avgStepsInput" type="number" min="0" max="100000" step="100"></div>
+          <div class="field"><label for="trainingDaysInput">每周最低训练次数</label><input id="trainingDaysInput" type="number" min="0" max="7"></div>
+          <div class="field"><label for="calorieTargetInput">每日固定热量预算</label><input id="calorieTargetInput" type="number" min="1200" max="4500" step="10"></div>
+          <div class="field"><label for="targetDeficitInput">每日目标热量缺口</label><input id="targetDeficitInput" type="number" min="100" max="1000" step="10"></div>
           <div class="field"><label for="proteinTargetInput">蛋白质目标 g</label><input id="proteinTargetInput" type="number" min="60" max="300"></div>
           <div class="field"><label for="carbTargetInput">碳水目标 g</label><input id="carbTargetInput" type="number" min="50" max="500"></div>
           <div class="field"><label for="fatTargetInput">脂肪目标 g</label><input id="fatTargetInput" type="number" min="20" max="150"></div>
@@ -1803,17 +1954,22 @@
     };
 
     const DEFAULT_STATE = {
+      planVersion: 2,
       profile: {
         name: "KOP",
         age: 21,
         sex: "male",
         height: 179,
         weight: 99.4,
-        trainingDays: 5,
-        targetCalories: 2300,
+        startWeight: 99.4,
+        goalWeight: 91,
+        avgDailySteps: 4000,
+        trainingDays: 2,
+        targetCalories: 2200,
+        targetDeficit: 450,
         targetProtein: 170,
-        targetCarbs: 245,
-        targetFat: 58
+        targetCarbs: 235,
+        targetFat: 65
       },
       customFoods: [],
       logs: [],
@@ -1862,11 +2018,26 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return clone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        return {
+        const merged = {
           ...clone(DEFAULT_STATE),
           ...parsed,
           profile: {...clone(DEFAULT_STATE.profile), ...(parsed.profile || {})}
         };
+        if ((parsed.planVersion || 1) < 2) {
+          Object.assign(merged.profile, {
+            startWeight: parsed.profile?.startWeight || parsed.profile?.weight || merged.profile.weight || 99.4,
+            goalWeight: merged.profile.goalWeight || 91,
+            avgDailySteps: merged.profile.avgDailySteps || 4000,
+            trainingDays: 2,
+            targetCalories: 2200,
+            targetDeficit: 450,
+            targetProtein: 170,
+            targetCarbs: 235,
+            targetFat: 65
+          });
+          merged.planVersion = 2;
+        }
+        return merged;
       } catch (error) {
         return clone(DEFAULT_STATE);
       }
@@ -2140,9 +2311,26 @@
       const sexAdjust = profile.sex === "male" ? 5 : -161;
       return Math.round(10 * profile.weight + 6.25 * profile.height - 5 * profile.age + sexAdjust);
     }
+    function recentAverageSteps() {
+      const values = [];
+      for (let i = 0; i < 7; i++) {
+        const value = Number(state.steps[dayOffset(localISO(), -i)]);
+        if (Number.isFinite(value) && value > 0) values.push(value);
+      }
+      return values.length
+        ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
+        : Math.max(0, Number(state.profile.avgDailySteps) || 4000);
+    }
+    function calcBaselineTDEE(profile = state.profile) {
+      return Math.round(calcBMR(profile) * 1.15 + recentAverageSteps() * .045);
+    }
+    function averageExerciseBurn() {
+      let total = 0;
+      for (let i = 0; i < 7; i++) total += exerciseTotalsFor(dayOffset(localISO(), -i)).kcal;
+      return Math.round(total / 7);
+    }
     function calcTDEE(profile = state.profile) {
-      const factor = profile.trainingDays >= 5 ? 1.45 : profile.trainingDays >= 3 ? 1.35 : 1.25;
-      return Math.round(calcBMR(profile) * factor);
+      return Math.round(calcBaselineTDEE(profile) + averageExerciseBurn());
     }
     function setText(id, value) {
       const el = document.getElementById(id);
@@ -2202,7 +2390,7 @@
       const p = state.profile;
       setText("appTitle", "今天吃了什么？");
       document.getElementById("profileLine").textContent =
-        `${p.weight}kg · 目标 ${p.targetCalories} kcal · 数据只保存在本机`;
+        `${p.weight}kg → ${p.goalWeight}kg · 每日预算 ${p.targetCalories} kcal`;
       setText("calTarget", p.targetCalories);
       setText("proteinTarget", p.targetProtein);
       setText("carbTarget", p.targetCarbs);
@@ -2211,7 +2399,7 @@
       setText("planCalories", p.targetCalories);
       setText("planProtein", p.targetProtein);
       setText("planBmr", calcBMR());
-      setText("planTdee", calcTDEE());
+      setText("planTdee", calcBaselineTDEE());
     }
 
     function renderToday() {
@@ -2222,16 +2410,16 @@
       setText("proteinEaten", Math.round(total.p));
       setText("carbEaten", Math.round(total.c));
       setText("fatEaten", Math.round(total.f));
-      setProgress("calBar", pct(total.kcal, p.targetCalories + exerciseTotal.kcal));
+      setProgress("calBar", pct(total.kcal, p.targetCalories));
       setProgress("proteinBar", pct(total.p, p.targetProtein));
       setProgress("carbBar", pct(total.c, p.targetCarbs));
       setProgress("fatBar", pct(total.f, p.targetFat));
 
-      const calLeft = Math.round(p.targetCalories + exerciseTotal.kcal - total.kcal);
+      const calLeft = Math.round(p.targetCalories - total.kcal);
       const proteinLeft = Math.round(p.targetProtein - total.p);
       setText("calNote", calLeft >= 0
-        ? `含运动后还可摄入 ${calLeft} kcal`
-        : `含运动后已超过 ${Math.abs(calLeft)} kcal`);
+        ? `固定预算内还可摄入 ${calLeft} kcal`
+        : `已超过固定预算 ${Math.abs(calLeft)} kcal`);
       setText("proteinNote", proteinLeft > 0 ? `还差 ${proteinLeft}g，优先补蛋白质` : "蛋白质已达到目标");
       setText("carbNote", `${Math.round(total.c)}g / ${p.targetCarbs}g，主食围绕训练安排`);
       setText("fatNote", `${Math.round(total.f)}g / ${p.targetFat}g，注意烹调油`);
@@ -2247,7 +2435,7 @@
       setText("quickLogSource", navigator.onLine === false
         ? "离线本机识别"
         : getDeepseekKey() ? "智能增强已开启" : "本机识别");
-      const ringDegrees = pct(total.kcal, p.targetCalories + exerciseTotal.kcal) * 3.6;
+      const ringDegrees = pct(total.kcal, p.targetCalories) * 3.6;
       document.getElementById("heroRing").style.setProperty("--ring-progress", `${ringDegrees}deg`);
 
       const dayWater = Number(state.water[currentDate] || 0);
@@ -2284,8 +2472,89 @@
       }
 
       renderSmartStatus(total);
+      renderBalance();
       renderWeightAverage();
       renderPhotos();
+    }
+
+    function renderBalance() {
+      const p = state.profile;
+      const total = totalsFor(currentDate);
+      const exerciseTotal = exerciseTotalsFor(currentDate);
+      const baseline = calcBaselineTDEE();
+      const totalBurn = baseline + exerciseTotal.kcal;
+      const actualDeficit = Math.round(totalBurn - total.kcal);
+      const targetDeficit = Math.max(100, Number(p.targetDeficit) || 450);
+      const startWeight = Number(p.startWeight) || Number(p.weight) || 99.4;
+      const goalWeight = Number(p.goalWeight) || 91;
+      const currentWeight = Number(p.weight) || startWeight;
+      const lost = round(startWeight - currentWeight);
+      const remaining = round(Math.max(0, currentWeight - goalWeight));
+
+      setText("goalStartWeight", round(startWeight).toFixed(1));
+      setText("goalTargetWeight", round(goalWeight).toFixed(1));
+      setText("goalLost", Math.max(0, lost).toFixed(1));
+      setText("goalRemaining", remaining.toFixed(1));
+      setText("balanceBudget", Math.round(p.targetCalories));
+      setText("balanceBaseline", Math.round(baseline));
+      setText("balanceExercise", Math.round(exerciseTotal.kcal));
+      setText("balanceBurn", Math.round(totalBurn));
+      setText("balanceEaten", Math.round(total.kcal));
+      setText("balanceTargetDeficit", targetDeficit);
+      setText("balanceActualDeficit", state.logs.some(item => item.date === currentDate) ? actualDeficit : "—");
+
+      let weeklyActual = 0;
+      let recordedDays = 0;
+      for (let i = 0; i < 7; i++) {
+        const date = dayOffset(localISO(), -i);
+        const hasIntake = state.logs.some(item => item.date === date);
+        const dayExercise = exerciseTotalsFor(date).kcal;
+        if (!hasIntake) continue;
+        recordedDays += 1;
+        weeklyActual += calcBaselineTDEE() + dayExercise - totalsFor(date).kcal;
+      }
+      weeklyActual = Math.round(weeklyActual);
+      const weeklyTarget = targetDeficit * recordedDays;
+      setText("balanceWeekly", `${weeklyActual} / ${weeklyTarget}`);
+      setText("balanceWeekDays", recordedDays
+        ? `按已记录 ${recordedDays} 天 · 目标${weeklyTarget}`
+        : "尚无完整记录");
+
+      const status = document.getElementById("balanceStatus");
+      if (!state.logs.some(item => item.date === currentDate)) {
+        status.textContent = exerciseTotal.kcal
+          ? `今天运动额外消耗约 ${Math.round(exerciseTotal.kcal)} kcal；记录饮食后计算实际缺口。`
+          : `今天不训练时预计总消耗约 ${Math.round(baseline)} kcal。以固定预算 ${p.targetCalories} kcal计算，预计基础缺口约 ${Math.max(0, Math.round(baseline - p.targetCalories))} kcal；训练会增加消耗。`;
+        status.className = "balance-status";
+      } else if (actualDeficit > targetDeficit + 250) {
+        status.textContent = `截至现在缺口约 ${actualDeficit} kcal，比目标多 ${actualDeficit - targetDeficit} kcal。若连续训练后明显疲劳，可增加100～200 kcal，不需要一次吃回全部。`;
+        status.className = "balance-status warn";
+      } else if (actualDeficit < Math.max(150, targetDeficit - 200)) {
+        status.textContent = `截至现在缺口约 ${actualDeficit} kcal，低于目标。优先增加步数或训练，不建议立即继续压低饮食预算。`;
+        status.className = "balance-status warn";
+      } else {
+        status.textContent = `截至现在缺口约 ${actualDeficit} kcal，接近每日目标 ${targetDeficit} kcal。今天仍按固定预算执行即可。`;
+        status.className = "balance-status good";
+      }
+
+      const exerciseFor = (met, minutes) => Math.round(met * 3.5 * currentWeight / 200 * minutes);
+      const comparisons = [
+        ["不训练", 0],
+        ["力量训练 30 分钟", exerciseFor(5.0, 30)],
+        ["力量训练 45 分钟", exerciseFor(5.0, 45)],
+        ["高强度力量 60 分钟", exerciseFor(6.0, 60)]
+      ];
+      document.getElementById("balanceTrainingTable").innerHTML = `
+        <div class="balance-row head"><span>当天情况</span><span>额外消耗</span><span>总消耗</span><span>预计缺口</span></div>
+        ${comparisons.map(([label, extra]) => `
+          <div class="balance-row">
+            <span>${label}</span>
+            <strong>+${extra}</strong>
+            <span>${Math.round(baseline + extra)}</span>
+            <strong>${Math.round(baseline + extra - p.targetCalories)}</strong>
+          </div>
+        `).join("")}
+      `;
     }
 
     function renderSmartStatus(total) {
@@ -3495,6 +3764,20 @@
           const parsed = JSON.parse(reader.result);
           if (!parsed.profile || !Array.isArray(parsed.logs)) throw new Error("格式错误");
           state = {...clone(DEFAULT_STATE), ...parsed, profile:{...clone(DEFAULT_STATE.profile), ...parsed.profile}};
+          if ((parsed.planVersion || 1) < 2) {
+            Object.assign(state.profile, {
+              startWeight: parsed.profile.startWeight || parsed.profile.weight || state.profile.weight,
+              goalWeight: parsed.profile.goalWeight || 91,
+              avgDailySteps: parsed.profile.avgDailySteps || 4000,
+              trainingDays: 2,
+              targetCalories: 2200,
+              targetDeficit: 450,
+              targetProtein: 170,
+              targetCarbs: 235,
+              targetFat: 65
+            });
+            state.planVersion = 2;
+          }
           saveState();
           renderAll();
           toast("备份已恢复");
@@ -3512,8 +3795,11 @@
       document.getElementById("sexInput").value = p.sex;
       document.getElementById("heightInput").value = p.height;
       document.getElementById("currentWeightInput").value = p.weight;
+      document.getElementById("goalWeightInput").value = p.goalWeight;
+      document.getElementById("avgStepsInput").value = p.avgDailySteps;
       document.getElementById("trainingDaysInput").value = p.trainingDays;
       document.getElementById("calorieTargetInput").value = p.targetCalories;
+      document.getElementById("targetDeficitInput").value = p.targetDeficit;
       document.getElementById("proteinTargetInput").value = p.targetProtein;
       document.getElementById("carbTargetInput").value = p.targetCarbs;
       document.getElementById("fatTargetInput").value = p.targetFat;
@@ -3795,8 +4081,11 @@
       p.sex = document.getElementById("sexInput").value;
       p.height = safeInt(document.getElementById("heightInput").value, p.height);
       p.weight = safeInt(document.getElementById("currentWeightInput").value, p.weight);
+      p.goalWeight = safeInt(document.getElementById("goalWeightInput").value, p.goalWeight);
+      p.avgDailySteps = safeInt(document.getElementById("avgStepsInput").value, p.avgDailySteps);
       p.trainingDays = safeInt(document.getElementById("trainingDaysInput").value, p.trainingDays);
       p.targetCalories = safeInt(document.getElementById("calorieTargetInput").value, p.targetCalories);
+      p.targetDeficit = safeInt(document.getElementById("targetDeficitInput").value, p.targetDeficit);
       p.targetProtein = safeInt(document.getElementById("proteinTargetInput").value, p.targetProtein);
       p.targetCarbs = safeInt(document.getElementById("carbTargetInput").value, p.targetCarbs);
       p.targetFat = safeInt(document.getElementById("fatTargetInput").value, p.targetFat);
