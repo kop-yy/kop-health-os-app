@@ -1,14 +1,24 @@
 {
   "name": "KOP Health OS",
   "short_name": "KOP",
-  "description": "KOP 的本地饮食、训练、饮水和体重记录器",
-  "start_url": "./index.html",
+  "id": "./",
+  "description": "用一句话记录饮食，自动生成热量和营养图",
+  "lang": "zh-CN",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#f6f2e7",
   "theme_color": "#163f33",
+  "categories": ["health", "fitness", "lifestyle"],
   "icons": [
+    {
+      "src": "./KOP_Health_Icon_180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./KOP_Health_Icon.png",
       "sizes": "512x512",

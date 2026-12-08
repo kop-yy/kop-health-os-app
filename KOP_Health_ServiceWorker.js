@@ -1,9 +1,10 @@
-const CACHE_NAME = "kop-health-os-v6";
+const CACHE_NAME = "kop-health-os-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./KOP_Health_ServiceWorker.js",
   "./KOP_Health_Manifest.webmanifest",
+  "./KOP_Health_Icon_180.png",
   "./KOP_Health_Icon.png",
   "./KOP_Health_Icon.svg"
 ];

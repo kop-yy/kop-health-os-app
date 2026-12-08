@@ -6,11 +6,13 @@
   <meta name="theme-color" content="#163f33">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KOP Health">
-  <link rel="apple-touch-icon" href="KOP_Health_Icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="KOP_Health_Icon_180.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="KOP_Health_Icon.png">
   <link rel="manifest" href="KOP_Health_Manifest.webmanifest">
-  <title>KOP Health OS</title>
+  <title>KOP 饮食助手</title>
   <style>
     :root {
       --ink: #1f2e28;
@@ -222,6 +224,32 @@
     }
 
     .top-actions button:hover { background: rgba(255,255,255,.18); }
+
+    .install-hint {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border: 1px solid #e4cf9f;
+      border-radius: 16px;
+      background: #fffaf0;
+      color: #5f5031;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .install-hint[hidden] { display: none; }
+    .install-hint strong { display: block; color: var(--forest); font-size: 13px; }
+    .install-hint button {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: #8a713f;
+      font-size: 18px;
+      line-height: 1;
+      padding: 2px 4px;
+    }
 
     .nav {
       position: sticky;
@@ -630,6 +658,220 @@
       line-height: 1.55;
     }
 
+    .quick-log-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      border-color: #cfdfd5;
+      background:
+        radial-gradient(circle at 100% 0, rgba(195,146,66,.16), transparent 30%),
+        linear-gradient(150deg, #fdfcf7, #f5faf6);
+    }
+
+    .quick-log-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .quick-log-head h2 {
+      margin: 0;
+      color: var(--forest);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(22px, 4vw, 30px);
+    }
+
+    .quick-log-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .source-pill {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--forest);
+      background: var(--sage);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .quick-input-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-input {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      border: 1px solid #bfd4c7;
+      border-radius: 16px;
+      padding: 15px 16px;
+      color: var(--ink);
+      background: rgba(255,255,255,.92);
+      outline: none;
+      font-size: 16px;
+      line-height: 1.65;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .quick-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(45,116,99,.11);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 9px;
+    }
+
+    .quick-actions .btn { min-height: 50px; border-radius: 14px; }
+    .quick-actions .voice-btn { min-width: 106px; }
+
+    .voice-btn.listening {
+      color: #fff;
+      border-color: var(--coral);
+      background: var(--coral);
+      animation: voicePulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes voicePulse {
+      50% { box-shadow: 0 0 0 7px rgba(215,101,80,.13); }
+    }
+
+    .example-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0 3px;
+      scrollbar-width: none;
+    }
+
+    .example-chips::-webkit-scrollbar { display: none; }
+
+    .example-chip {
+      flex: 0 0 auto;
+      border: 1px solid #d5e0d9;
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: var(--teal);
+      background: rgba(255,255,255,.78);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .quick-result:empty { display: none; }
+
+    .meal-chart {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      margin: 15px 0 12px;
+      padding: 15px;
+      border: 1px solid #d6e2da;
+      border-radius: 17px;
+      background: rgba(255,255,255,.9);
+    }
+
+    .meal-ring {
+      --meal-progress: 0deg;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 10px;
+      background: conic-gradient(#d89a54 var(--meal-progress), #e8eee9 var(--meal-progress) 360deg);
+    }
+
+    .meal-ring-inner {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      border-radius: 50%;
+      background: #fffef9;
+    }
+
+    .meal-ring-inner strong {
+      color: var(--forest);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .meal-ring-inner span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .macro-meter { display: grid; gap: 9px; }
+    .macro-meter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .macro-meter-head strong { color: var(--ink); }
+    .macro-track { height: 7px; margin-top: 5px; border-radius: 99px; background: #edf1ed; overflow: hidden; }
+    .macro-track span { display: block; height: 100%; border-radius: inherit; }
+    .macro-track.p span { background: var(--coral); }
+    .macro-track.c span { background: var(--teal); }
+    .macro-track.f span { background: var(--gold); }
+
+    .advanced-panel {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255,255,255,.68);
+      overflow: hidden;
+    }
+
+    .advanced-panel > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 17px;
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .advanced-panel > summary::-webkit-details-marker { display: none; }
+    .advanced-panel > summary::after { content: "＋"; float: right; color: var(--muted); }
+    .advanced-panel[open] > summary::after { content: "－"; }
+    .advanced-panel > summary span { margin-left: 8px; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .advanced-panel .advanced-body { padding: 0 14px 14px; }
+    .advanced-panel .section-title { margin-top: 14px; }
+
+    .today-week-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 132px;
+      padding-top: 10px;
+    }
+
+    .today-week-chart .bar-wrap { gap: 5px; }
+    .today-week-chart .bar { width: min(28px, 72%); }
+
+    .data-tools {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .data-tools .btn { width: 100%; }
+
     .api-key-status {
       display: flex;
       justify-content: space-between;
@@ -804,6 +1046,15 @@
       .food-item { grid-template-columns: auto 1fr auto; }
       .food-item .delete { grid-column: 2 / -1; justify-self: end; }
       .ai-item { grid-template-columns: minmax(0, 1fr) 78px auto; gap: 7px; padding: 10px; }
+      .quick-log-card { padding: 16px; }
+      .quick-log-head { display: block; }
+      .source-pill { display: inline-block; margin-top: 9px; }
+      .quick-actions { grid-template-columns: 1fr; }
+      .quick-actions .voice-btn { min-width: 0; }
+      .meal-chart { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 13px; }
+      .meal-ring { width: 98px; height: 98px; padding: 8px; }
+      .meal-ring-inner strong { font-size: 21px; }
+      .data-tools { grid-template-columns: 1fr; }
       .settings-form { grid-template-columns: 1fr; }
       .brand-mark { width: 50px; height: 50px; flex-basis: 50px; font-size: 27px; border-radius: 15px; }
       .local-pill { display: none; }
@@ -820,17 +1071,11 @@
           <div class="brand-line">
             <div class="brand-mark">K</div>
             <div class="brand-copy">
-              <p class="eyebrow">KOP / PRIVATE NUTRITION SYSTEM</p>
-              <h1 id="appTitle">KOP HEALTH OS</h1>
-              <p class="sub" id="profileLine">KOP · 21岁 · 179cm · 99.4kg · 本地私密数据</p>
+              <p class="eyebrow">KOP / 每日饮食助手</p>
+              <h1 id="appTitle">今天吃了什么？</h1>
+              <p class="sub" id="profileLine">一句话记录，自动估算热量和营养</p>
             </div>
             <div class="local-pill">LOCAL FIRST</div>
-          </div>
-          <div class="top-actions">
-            <button type="button" id="shareBtn">生成今日分享卡</button>
-            <button type="button" id="backupBtn">导出备份</button>
-            <button type="button" id="importBtn">导入备份</button>
-            <input type="file" id="importFile" accept=".json,application/json" hidden>
           </div>
         </div>
         <div class="hero-orbit">
@@ -849,16 +1094,46 @@
       </div>
     </header>
 
+    <aside class="install-hint" id="installHint" hidden>
+      <div>
+        <strong>让 KOP 从桌面独立打开</strong>
+        <span id="installHintText">请使用 Safari 打开正式链接，再点“分享”→“添加到主屏幕”。</span>
+      </div>
+      <button type="button" id="dismissInstallHint" aria-label="关闭安装提示">×</button>
+    </aside>
+
     <nav class="nav" aria-label="页面导航">
       <button class="active" data-view="today" type="button">今日</button>
-      <button data-view="food" type="button">食物记录</button>
-      <button data-view="exercise" type="button">运动</button>
+      <button data-view="food" type="button">历史</button>
       <button data-view="trend" type="button">趋势</button>
-      <button data-view="plan" type="button">目标与计划</button>
-      <button data-view="settings" type="button">设置</button>
+      <button data-view="settings" type="button">更多</button>
     </nav>
 
     <section class="view active" id="view-today">
+      <article class="card quick-log-card">
+        <div class="quick-log-head">
+          <div>
+            <h2>说一句，自动记账</h2>
+            <p>不用逐个选择食物。直接输入吃过的食物和克数，没有克数也可以估算。</p>
+          </div>
+          <span class="source-pill" id="quickLogSource">本机优先</span>
+        </div>
+        <div class="quick-input-wrap">
+          <textarea class="quick-input" id="quickLogInput" rows="4" placeholder="例如：早餐两个鸡蛋、一杯牛奶、50克燕麦；午餐200克鸡胸肉和250克米饭。"></textarea>
+          <div class="example-chips" id="exampleChips">
+            <button class="example-chip" type="button" data-example="早餐两个鸡蛋、250毫升牛奶、50克燕麦">早餐示例</button>
+            <button class="example-chip" type="button" data-example="午餐200克鸡胸肉、250克米饭、300克西兰花">午餐示例</button>
+            <button class="example-chip" type="button" data-example="今天吃了两个鸡蛋、一根香蕉和一杯酸奶">口语示例</button>
+          </div>
+          <div class="quick-actions">
+            <button class="btn primary" id="analyzeTextBtn" type="button">生成热量图</button>
+            <button class="btn ghost voice-btn" id="voiceInputBtn" type="button">🎙 语音说</button>
+          </div>
+          <div class="status" id="quickLogStatus">可以打字，也可以说“两个鸡蛋、200克米饭”。图片和精确录入已收进下方“更多记录方式”。</div>
+        </div>
+        <div class="quick-result" id="quickLogResult" aria-live="polite"></div>
+      </article>
+
       <div class="grid grid-4">
         <article class="card hero">
           <div class="label">今日热量</div>
@@ -886,68 +1161,47 @@
         </article>
       </div>
 
-      <div class="section-title">
-        <h2>快速添加食物</h2>
-        <span id="foodCount">食物库已分类</span>
-      </div>
-      <article class="card">
-        <div class="form-row">
-          <div class="field">
-            <label for="foodSelect">食物</label>
-            <select id="foodSelect"></select>
+      <details class="advanced-panel">
+        <summary>饮水、体重与运动 <span>需要时再记录</span></summary>
+        <div class="advanced-body">
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="label">今日饮水</div>
+              <div class="metric"><span id="waterValue">0</span><small> / 2500 ml</small></div>
+              <div class="progress"><span id="waterBar"></span></div>
+              <div class="water-row">
+                <button class="chip" data-water="250" type="button">+250ml</button>
+                <button class="chip" data-water="500" type="button">+500ml</button>
+                <button class="chip" data-water="750" type="button">+750ml</button>
+                <button class="chip" id="waterReset" type="button">清零</button>
+              </div>
+            </article>
+            <article class="card">
+              <div class="label">今日体重与训练</div>
+              <div class="form-row" style="grid-template-columns:1.2fr auto">
+                <div class="field">
+                  <label for="weightInput">体重 kg</label>
+                  <input id="weightInput" type="number" min="30" max="250" step="0.1" placeholder="例如 99.4">
+                </div>
+                <button class="btn ghost" id="saveWeightBtn" type="button">保存</button>
+              </div>
+              <div class="training-row">
+                <button class="chip" id="trainingBtn" type="button">今天：未训练</button>
+                <span class="note" id="weightAverage">尚无体重趋势</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="label">今日运动消耗</div>
+              <div class="metric"><span id="exerciseBurnValue">0</span><small> kcal</small></div>
+              <div class="progress coral"><span id="exerciseBurnBar"></span></div>
+              <div class="note" id="exerciseBurnNote">记录运动和时长后自动估算</div>
+              <div class="training-row">
+                <button class="btn small ghost" data-view-jump="exercise" type="button">记录运动</button>
+              </div>
+            </article>
           </div>
-          <div class="field">
-            <label for="foodGrams">克数</label>
-            <input id="foodGrams" type="number" min="0.1" step="0.1" placeholder="例如 200">
-          </div>
-          <div class="field">
-            <label for="mealSelect">餐次</label>
-            <select id="mealSelect">
-              <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
-            </select>
-          </div>
-          <button class="btn primary" id="addFoodBtn" type="button">添加记录</button>
         </div>
-        <div class="quick-add-row" id="recentFoodChips"></div>
-        <div class="status" id="smartStatus">记录第一样食物后，这里会显示今日缺口和提醒。</div>
-      </article>
-
-      <div class="grid grid-2">
-        <article class="card">
-          <div class="label">今日饮水</div>
-          <div class="metric"><span id="waterValue">0</span><small> / 2500 ml</small></div>
-          <div class="progress"><span id="waterBar"></span></div>
-          <div class="water-row">
-            <button class="chip" data-water="250" type="button">+250ml</button>
-            <button class="chip" data-water="500" type="button">+500ml</button>
-            <button class="chip" data-water="750" type="button">+750ml</button>
-            <button class="chip" id="waterReset" type="button">清零</button>
-          </div>
-        </article>
-        <article class="card">
-          <div class="label">今日体重与训练</div>
-          <div class="form-row" style="grid-template-columns:1.2fr auto">
-            <div class="field">
-              <label for="weightInput">体重 kg</label>
-              <input id="weightInput" type="number" min="30" max="250" step="0.1" placeholder="例如 99.4">
-            </div>
-            <button class="btn ghost" id="saveWeightBtn" type="button">保存</button>
-          </div>
-          <div class="training-row">
-            <button class="chip" id="trainingBtn" type="button">今天：未训练</button>
-            <span class="note" id="weightAverage">尚无体重趋势</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="label">今日运动消耗</div>
-          <div class="metric"><span id="exerciseBurnValue">0</span><small> kcal</small></div>
-          <div class="progress coral"><span id="exerciseBurnBar"></span></div>
-          <div class="note" id="exerciseBurnNote">记录运动和时长后自动估算</div>
-          <div class="training-row">
-            <button class="btn small ghost" data-view-jump="exercise" type="button">记录运动</button>
-          </div>
-        </article>
-      </div>
+      </details>
 
       <div class="section-title">
         <h2>今天吃了什么</h2>
@@ -958,34 +1212,73 @@
       </article>
 
       <div class="section-title">
-        <h2>拍照计算营养</h2>
-        <span>照片平时只存本机，识别时才上传</span>
+        <h2>最近 7 天热量</h2>
+        <span>记录后自动更新</span>
       </div>
       <article class="card">
-        <form class="form-row" id="photoForm">
-          <div class="field">
-            <label for="photoInput">选择照片</label>
-            <input id="photoInput" type="file" accept="image/*" capture="environment">
-          </div>
-          <div class="field">
-            <label for="photoMeal">餐次</label>
-            <select id="photoMeal">
-              <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="photoNote">备注</label>
-            <input id="photoNote" placeholder="例如：山姆鸡胸肉套餐">
-          </div>
-          <button class="btn ghost" type="submit">仅保存照片</button>
-        </form>
-        <div class="ai-photo-tools">
-          <button class="btn primary" id="recognizePhotoBtn" type="button">用 DeepSeek 识别营养</button>
-        </div>
-        <div class="status" id="visionStatus">选择一张饭菜照片后，可以自动估算食物和营养。首次使用需先去“设置”填写 DeepSeek API Key。</div>
-        <div id="visionResult"></div>
-        <div class="photo-grid" id="photoGallery"></div>
+        <div class="today-week-chart" id="todayWeekChart"></div>
       </article>
+
+      <details class="advanced-panel" id="advancedLogging">
+        <summary>更多记录方式 <span>手动选择、拍照识别</span></summary>
+        <div class="advanced-body">
+          <div class="section-title">
+            <h2>精确添加食物</h2>
+            <span id="foodCount">食物库已分类</span>
+          </div>
+          <article class="card">
+            <div class="form-row">
+              <div class="field">
+                <label for="foodSelect">食物</label>
+                <select id="foodSelect"></select>
+              </div>
+              <div class="field">
+                <label for="foodGrams">克数</label>
+                <input id="foodGrams" type="number" min="0.1" step="0.1" placeholder="例如 200">
+              </div>
+              <div class="field">
+                <label for="mealSelect">餐次</label>
+                <select id="mealSelect">
+                  <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
+                </select>
+              </div>
+              <button class="btn primary" id="addFoodBtn" type="button">添加记录</button>
+            </div>
+            <div class="quick-add-row" id="recentFoodChips"></div>
+            <div class="status" id="smartStatus">记录第一样食物后，这里会显示今日缺口和提醒。</div>
+          </article>
+
+          <div class="section-title">
+            <h2>拍照估算营养</h2>
+            <span>仅在主动识别时上传照片</span>
+          </div>
+          <article class="card">
+            <form class="form-row" id="photoForm">
+              <div class="field">
+                <label for="photoInput">选择照片</label>
+                <input id="photoInput" type="file" accept="image/*" capture="environment">
+              </div>
+              <div class="field">
+                <label for="photoMeal">餐次</label>
+                <select id="photoMeal">
+                  <option>早餐</option><option>午餐</option><option>练前</option><option>练后</option><option>其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="photoNote">备注</label>
+                <input id="photoNote" placeholder="例如：山姆鸡胸肉套餐">
+              </div>
+              <button class="btn ghost" type="submit">仅保存照片</button>
+            </form>
+            <div class="ai-photo-tools">
+              <button class="btn primary" id="recognizePhotoBtn" type="button">识别照片营养</button>
+            </div>
+            <div class="status" id="visionStatus">选择一张饭菜照片后，可以自动估算食物和营养。</div>
+            <div id="visionResult"></div>
+            <div class="photo-grid" id="photoGallery"></div>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section class="view" id="view-food">
@@ -1113,6 +1406,16 @@
     </section>
 
     <section class="view" id="view-settings">
+      <div class="section-title"><h2>数据工具</h2><span>分享、备份和恢复</span></div>
+      <article class="card">
+        <div class="data-tools">
+          <button type="button" class="btn" id="shareBtn">生成今日分享卡</button>
+          <button type="button" class="btn" id="backupBtn">导出完整备份</button>
+          <button type="button" class="btn" id="importBtn">导入备份</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </article>
+
       <div class="section-title"><h2>个人设置</h2><span>修改后自动重算目标</span></div>
       <article class="card">
         <form class="settings-form" id="profileForm">
@@ -1130,7 +1433,7 @@
         </form>
       </article>
 
-      <div class="section-title"><h2>DeepSeek 拍照识别</h2><span>只保存密钥，不上传饮食记录</span></div>
+      <div class="section-title"><h2>智能文字识别</h2><span>可选，用于理解更复杂的说法</span></div>
       <article class="card">
         <div class="settings-form">
           <div class="field full">
@@ -1145,7 +1448,7 @@
             </div>
           </div>
         </div>
-        <p class="note">密钥只保存在这台手机的浏览器中，并直接发送给 DeepSeek。可前往 <a href="https://platform.deepseek.com/" target="_blank" rel="noopener">DeepSeek 开放平台</a> 登录后创建；识别可能按 DeepSeek 的实际用量产生少量费用。不要把密钥发给其他人。</p>
+        <p class="note">没有密钥时，KOP 会用本机食物库识别常见食物。填写密钥后，更口语、更复杂的饮食描述可以交给 DeepSeek 分析；只有你主动点击“生成热量图”或识别照片时才会发送对应内容。识别可能产生少量费用，不要把密钥发给其他人。</p>
       </article>
 
       <div class="section-title"><h2>添加自定义食物</h2><span>按包装营养标签填写每100克</span></div>
@@ -1170,13 +1473,14 @@
       </article>
     </section>
 
-    <div class="footer-note">饮食数据默认保存在本机 · 仅在主动使用拍照识别时上传照片 · 不替代医生诊疗</div>
+    <div class="footer-note">饮食数据默认保存在本机 · 仅在主动使用智能识别时发送对应内容 · 不替代医生诊疗</div>
   </main>
   <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = "kop_health_os_v1";
     const DEEPSEEK_KEY_STORAGE = "kop_deepseek_api_key_v1";
+    const INSTALL_HINT_STORAGE = "kop_install_hint_dismissed_v1";
     const DEEPSEEK_API_BASE = "https://api.deepseek.com";
     const MEAL_NUTRITION_SCHEMA = {
       type: "object",
@@ -1329,6 +1633,91 @@
       {name:"拉伸/恢复", met:2.0}
     ];
 
+    const FOOD_ALIASES = {
+      "鸡胸":"鸡胸肉（生）",
+      "鸡胸肉":"鸡胸肉（生）",
+      "鸡腿":"去皮鸡腿肉（生）",
+      "鸡腿肉":"去皮鸡腿肉（生）",
+      "牛肉":"瘦牛肉（生）",
+      "瘦牛肉":"瘦牛肉（生）",
+      "牛腩":"牛腩（生）",
+      "猪里脊":"猪里脊（生）",
+      "排骨":"猪排骨（生）",
+      "虾":"虾仁（生）",
+      "虾仁":"虾仁（生）",
+      "鳕鱼":"鳕鱼（生）",
+      "三文鱼":"三文鱼（生）",
+      "鸡蛋":"鸡蛋（可食部）",
+      "水煮蛋":"鸡蛋（可食部）",
+      "煎蛋":"鸡蛋（可食部）",
+      "蛋清":"蛋清",
+      "豆腐":"北豆腐",
+      "北豆腐":"北豆腐",
+      "南豆腐":"南豆腐",
+      "豆浆":"无糖豆浆",
+      "希腊酸奶":"无糖希腊酸奶",
+      "酸奶":"无糖希腊酸奶",
+      "牛奶":"脱脂牛奶（按g）",
+      "全脂奶":"全脂牛奶（按g）",
+      "奶酪":"低脂奶酪",
+      "蛋白粉":"乳清蛋白粉（粉重）",
+      "燕麦":"纯燕麦片（干）",
+      "燕麦片":"纯燕麦片（干）",
+      "糙米饭":"熟糙米饭",
+      "米饭":"熟白米饭",
+      "白米饭":"熟白米饭",
+      "藜麦":"藜麦（熟）",
+      "荞麦面":"荞麦面（熟）",
+      "全麦面包":"全麦面包",
+      "面包":"全麦面包",
+      "馒头":"杂粮馒头",
+      "红薯":"红薯（生）",
+      "紫薯":"紫薯（生）",
+      "土豆":"土豆（生）",
+      "玉米":"玉米（可食部）",
+      "西兰花":"西兰花",
+      "菜花":"菜花",
+      "白菜":"大白菜",
+      "卷心菜":"卷心菜",
+      "西葫芦":"西葫芦",
+      "芹菜":"芹菜",
+      "菠菜":"菠菜",
+      "生菜":"生菜",
+      "番茄":"番茄",
+      "西红柿":"番茄",
+      "黄瓜":"黄瓜",
+      "青椒":"青椒",
+      "胡萝卜":"胡萝卜",
+      "香菇":"香菇",
+      "金针菇":"金针菇",
+      "茄子":"茄子",
+      "香蕉":"香蕉（可食部）",
+      "苹果":"苹果（可食部）",
+      "橙子":"橙子（可食部）",
+      "梨":"梨（可食部）",
+      "猕猴桃":"猕猴桃（可食部）",
+      "蓝莓":"蓝莓",
+      "草莓":"草莓",
+      "葡萄":"葡萄",
+      "西瓜":"西瓜（可食部）",
+      "芒果":"芒果（可食部）",
+      "桃":"桃（可食部）",
+      "火龙果":"火龙果（可食部）",
+      "牛油果":"牛油果（可食部）",
+      "橄榄油":"橄榄油",
+      "烹调油":"烹调油",
+      "食用油":"烹调油",
+      "杏仁":"杏仁",
+      "核桃":"核桃",
+      "花生":"花生",
+      "花生酱":"无糖花生酱",
+      "黑咖啡":"黑咖啡（无糖）",
+      "无糖茶":"无糖茶",
+      "零度可乐":"零度可乐",
+      "可乐":"普通可乐",
+      "电解质水":"无糖电解质水"
+    };
+
     const DEFAULT_STATE = {
       profile: {
         name: "KOP",
@@ -1412,6 +1801,171 @@
     function foodByName(name) {
       return allFoods().find(food => food.name === name);
     }
+    function cleanFoodLabel(name) {
+      return String(name || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+    }
+    function getFoodAliasMap() {
+      const aliases = new Map(Object.entries(FOOD_ALIASES));
+      allFoods().forEach(food => {
+        const shortName = cleanFoodLabel(food.name);
+        if (shortName && !aliases.has(shortName)) aliases.set(shortName, food.name);
+        if (food.category === "自定义" && !aliases.has(food.name)) aliases.set(food.name, food.name);
+      });
+      return aliases;
+    }
+    function parseChineseNumber(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return 0;
+      if (/^\d+(?:\.\d+)?$/.test(text)) return Number(text);
+      const digits = {"零":0,"〇":0,"一":1,"二":2,"两":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+      const units = {"十":10,"百":100};
+      let value = 0;
+      let number = 0;
+      for (const char of text) {
+        if (digits[char] != null) {
+          number = digits[char];
+        } else if (char === "半") {
+          number += .5;
+        } else if (units[char]) {
+          value += (number || 1) * units[char];
+          number = 0;
+        }
+      }
+      return value + number;
+    }
+    function findQuantity(text, preference = "last") {
+      const matches = Array.from(String(text || "").matchAll(
+        /(\d+(?:\.\d+)?|[零〇一二两三四五六七八九十百半]+)\s*(千克|公斤|kg|克|g|毫升|ml|杯|碗|个|只|颗|枚|根|片|大勺|小勺|勺|份|罐|听|盒|包|瓶|块|串|把)?/gi
+      ));
+      if (!matches.length) return null;
+      const match = preference === "first" ? matches[0] : matches[matches.length - 1];
+      const amount = parseChineseNumber(match[1]);
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      return {amount, unit: String(match[2] || "").toLowerCase()};
+    }
+    function pieceWeightFor(label) {
+      if (/鸡蛋|水煮蛋|煎蛋|蛋清/.test(label)) return 50;
+      if (/蛋白粉/.test(label)) return 30;
+      if (/全麦面包|面包/.test(label)) return 35;
+      if (/奶酪/.test(label)) return 20;
+      if (/香蕉/.test(label)) return 100;
+      if (/苹果/.test(label)) return 180;
+      if (/橙子/.test(label)) return 150;
+      if (/猕猴桃/.test(label)) return 80;
+      if (/牛油果/.test(label)) return 150;
+      if (/玉米/.test(label)) return 150;
+      if (/胡萝卜/.test(label)) return 80;
+      if (/馒头/.test(label)) return 100;
+      return 100;
+    }
+    function defaultGramsFor(label) {
+      if (/牛奶|豆浆|酸奶/.test(label)) return 250;
+      if (/咖啡|茶|可乐|电解质水/.test(label)) return 250;
+      if (/鸡蛋|水煮蛋|煎蛋|蛋清/.test(label)) return 50;
+      if (/蛋白粉/.test(label)) return 30;
+      if (/面包/.test(label)) return 35;
+      if (/橄榄油|烹调油|食用油/.test(label)) return 10;
+      if (/香蕉|苹果|橙子|猕猴桃|牛油果/.test(label)) return pieceWeightFor(label);
+      return 100;
+    }
+    function gramsFromQuantity(label, quantity) {
+      if (!quantity) return {grams: defaultGramsFor(label), estimated: true};
+      const {amount, unit} = quantity;
+      const directGramUnits = ["克", "g"];
+      const liquidUnits = ["毫升", "ml"];
+      if (unit === "千克" || unit === "公斤" || unit === "kg") {
+        return {grams: amount * 1000, estimated: false};
+      }
+      if (directGramUnits.includes(unit) || liquidUnits.includes(unit)) {
+        return {grams: amount, estimated: false};
+      }
+      if (!unit) {
+        if (amount >= 20) return {grams: amount, estimated: false};
+        return {grams: amount * pieceWeightFor(label), estimated: true};
+      }
+      const unitWeights = {
+        "杯": /牛奶|豆浆|酸奶|咖啡|茶/.test(label) ? 250 : 220,
+        "碗": /米饭|糙米|藜麦/.test(label) ? 180 : 220,
+        "个": pieceWeightFor(label),
+        "只": pieceWeightFor(label),
+        "颗": pieceWeightFor(label),
+        "枚": pieceWeightFor(label),
+        "根": /香蕉/.test(label) ? 100 : /玉米/.test(label) ? 150 : /胡萝卜/.test(label) ? 80 : 100,
+        "片": /面包/.test(label) ? 35 : /奶酪/.test(label) ? 20 : /肉|鱼|鸡|牛|猪/.test(label) ? 50 : 30,
+        "大勺": /蛋白粉/.test(label) ? 30 : /油|花生酱/.test(label) ? 10 : 15,
+        "小勺": 5,
+        "勺": /蛋白粉/.test(label) ? 30 : /油|花生酱/.test(label) ? 10 : 15,
+        "份": 100,
+        "罐": /可乐|茶|咖啡|电解质水/.test(label) ? 330 : 250,
+        "听": /可乐|茶|咖啡|电解质水/.test(label) ? 330 : 250,
+        "盒": /牛奶|酸奶|豆浆/.test(label) ? 250 : 180,
+        "包": 30,
+        "瓶": /可乐|茶|咖啡|电解质水/.test(label) ? 500 : 250,
+        "块": /豆腐/.test(label) ? 100 : 50,
+        "串": 100,
+        "把": 30
+      };
+      return {grams: amount * (unitWeights[unit] || 100), estimated: true};
+    }
+    function localParseFoodText(text) {
+      const source = String(text || "").toLowerCase();
+      const aliases = getFoodAliasMap();
+      const matches = [];
+      aliases.forEach((foodName, alias) => {
+        if (!alias || !aliases.has(alias)) return;
+        let from = 0;
+        while (from < source.length) {
+          const index = source.indexOf(alias.toLowerCase(), from);
+          if (index < 0) break;
+          matches.push({index, alias, end: index + alias.length, foodName});
+          from = index + Math.max(1, alias.length);
+        }
+      });
+      matches.sort((a, b) => a.index - b.index || b.alias.length - a.alias.length);
+      const selected = [];
+      matches.forEach(match => {
+        if (selected.some(item => match.index < item.end && match.end > item.index)) return;
+        selected.push(match);
+      });
+      const items = selected.map((match, index) => {
+        const previousEnd = index ? selected[index - 1].end : 0;
+        const nextStart = index + 1 < selected.length ? selected[index + 1].index : source.length;
+        const segmentBreak = /[，,、；;。\n]|还有|以及|加上|和|及/;
+        const beforeRaw = source.slice(Math.max(previousEnd, match.index - 18), match.index);
+        const afterRaw = source.slice(match.end, Math.min(nextStart, match.end + 18));
+        const before = beforeRaw.split(segmentBreak).pop();
+        const after = afterRaw.split(segmentBreak)[0];
+        const quantity = findQuantity(after, "first") || findQuantity(before, "last");
+        const label = cleanFoodLabel(match.alias || match.foodName);
+        const {grams, estimated} = gramsFromQuantity(label, quantity);
+        const food = foodByName(match.foodName);
+        if (!food || grams <= 0) return null;
+        const factor = grams / 100;
+        return {
+          name: label,
+          baseGrams: grams,
+          baseKcal: food.kcal * factor,
+          baseP: food.p * factor,
+          baseC: food.c * factor,
+          baseF: food.f * factor,
+          grams,
+          confidence: estimated ? "medium" : "high",
+          highPurine: !!food.highPurine
+        };
+      }).filter(Boolean).slice(0, 12);
+      const warnings = [];
+      if (!items.length) {
+        warnings.push("没有匹配到本机食物库中的食物，请换一种说法或到“更多”添加自定义食物");
+      } else if (items.some(item => item.confidence !== "high")) {
+        warnings.push("部分份量是按常见大小估算的，请在加入前检查克数");
+      }
+      return {
+        summary: items.length ? `从本机食物库识别出 ${items.length} 样食物` : "没有识别出可用食物",
+        warnings,
+        items,
+        source: "local"
+      };
+    }
     function totalsFor(date) {
       return state.logs
         .filter(item => item.date === date)
@@ -1469,6 +2023,10 @@
     let activeView = "today";
     let pendingVisionItems = [];
     let visionBusy = false;
+    let pendingQuickItems = [];
+    let quickBusy = false;
+    let speechRecognition = null;
+    let speechListening = false;
 
     function populateFoodSelect() {
       const select = document.getElementById("foodSelect");
@@ -1506,9 +2064,9 @@
 
     function renderProfile() {
       const p = state.profile;
-      setText("appTitle", "KOP HEALTH OS");
+      setText("appTitle", "今天吃了什么？");
       document.getElementById("profileLine").textContent =
-        `KOP · ${p.age}岁 · ${p.height}cm · ${p.weight}kg · 本地私密数据`;
+        `${p.weight}kg · 目标 ${p.targetCalories} kcal · 数据只保存在本机`;
       setText("calTarget", p.targetCalories);
       setText("proteinTarget", p.targetProtein);
       setText("carbTarget", p.targetCarbs);
@@ -1550,6 +2108,7 @@
       setText("heroProtein", `蛋白 ${Math.round(total.p)}/${p.targetProtein}g`);
       setText("heroExercise", `运动 ${Math.round(exerciseTotal.kcal)}kcal`);
       setText("heroStreak", `连续 ${loggingStreak()} 天`);
+      setText("quickLogSource", getDeepseekKey() ? "智能增强已开启" : "本机识别");
       const ringDegrees = pct(total.kcal, p.targetCalories + exerciseTotal.kcal) * 3.6;
       document.getElementById("heroRing").style.setProperty("--ring-progress", `${ringDegrees}deg`);
 
@@ -1817,6 +2376,25 @@
       }
     }
 
+    function renderTodayWeekChart() {
+      const chart = document.getElementById("todayWeekChart");
+      if (!chart) return;
+      const days = [];
+      for (let i = 6; i >= 0; i--) days.push(dayOffset(localISO(), -i));
+      const daily = days.map(date => ({date, ...totalsFor(date)}));
+      const maxCalories = Math.max(state.profile.targetCalories, ...daily.map(day => day.kcal), 1);
+      chart.innerHTML = daily.map(day => {
+        const height = Math.max(3, day.kcal / maxCalories * 92);
+        return `
+          <div class="bar-wrap">
+            <div class="bar-value">${Math.round(day.kcal) || ""}</div>
+            <div class="bar ${day.kcal > state.profile.targetCalories * 1.05 ? "over" : ""}" style="height:${height}px"></div>
+            <div class="bar-day">${displayDate(day.date).replace("日","")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderAll() {
       populateFoodSelect();
       populateExerciseSelect();
@@ -1826,6 +2404,7 @@
       renderExercise();
       renderFoodTable();
       renderTrend();
+      renderTodayWeekChart();
     }
 
     function addFood() {
@@ -1855,6 +2434,343 @@
       saveState();
       renderAll();
       toast(`已添加 ${food.name} ${grams}g`);
+    }
+
+    function setQuickStatus(message, type = "") {
+      const status = document.getElementById("quickLogStatus");
+      if (!status) return;
+      status.textContent = message;
+      status.className = `status ${type}`.trim();
+    }
+    function quickScaledItem(item) {
+      const factor = item.baseGrams > 0 ? Number(item.grams) / item.baseGrams : 0;
+      return {
+        ...item,
+        kcal: item.baseKcal * factor,
+        p: item.baseP * factor,
+        c: item.baseC * factor,
+        f: item.baseF * factor
+      };
+    }
+    function quickTotals(items = pendingQuickItems) {
+      return items.map(quickScaledItem).reduce((total, item) => ({
+        kcal: total.kcal + item.kcal,
+        p: total.p + item.p,
+        c: total.c + item.c,
+        f: total.f + item.f
+      }), {kcal:0,p:0,c:0,f:0});
+    }
+    function inferMeal(text = "") {
+      if (/早餐|早上|早饭/.test(text)) return "早餐";
+      if (/午餐|中午|午饭/.test(text)) return "午餐";
+      if (/晚餐|晚上|晚饭/.test(text)) return "其他";
+      if (/练前/.test(text)) return "练前";
+      if (/练后/.test(text)) return "练后";
+      const hour = new Date().getHours();
+      if (hour < 11) return "早餐";
+      if (hour < 15) return "午餐";
+      if (hour < 19) return "练前";
+      return "其他";
+    }
+    function renderQuickResult(result) {
+      pendingQuickItems = result.items || [];
+      const container = document.getElementById("quickLogResult");
+      if (!pendingQuickItems.length) {
+        container.innerHTML = "";
+        return;
+      }
+      const total = quickTotals();
+      const target = Math.max(1, state.profile.targetCalories);
+      const progress = Math.max(0, Math.min(100, total.kcal / target * 100));
+      const macros = [
+        ["蛋白质", total.p, state.profile.targetProtein, "p"],
+        ["碳水", total.c, state.profile.targetCarbs, "c"],
+        ["脂肪", total.f, state.profile.targetFat, "f"]
+      ];
+      container.innerHTML = `
+        <div class="ai-result">
+          <div class="ai-result-head">
+            <div>
+              <strong>已生成热量图</strong>
+              <p>${escapeHtml(result.summary || "请检查食物和克数")} · ${result.source === "deepseek" ? "智能识别" : "本机识别"}</p>
+            </div>
+            <span class="ai-confidence">可修改</span>
+          </div>
+          <div class="meal-chart">
+            <div class="meal-ring" style="--meal-progress:${progress * 3.6}deg">
+              <div class="meal-ring-inner">
+                <strong>${Math.round(total.kcal)}</strong>
+                <span>kcal · 占今日 ${Math.round(progress)}%</span>
+              </div>
+            </div>
+            <div class="macro-meter">
+              ${macros.map(([label, value, macroTarget, type]) => `
+                <div>
+                  <div class="macro-meter-head"><span>${label}</span><strong>${round(value)}g</strong></div>
+                  <div class="macro-track ${type}"><span style="width:${pct(value, macroTarget)}%"></span></div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          ${pendingQuickItems.map((item, index) => {
+            const current = quickScaledItem(item);
+            const confidence = item.confidence === "high" ? "份量明确" : "份量为估算";
+            return `
+              <div class="ai-item">
+                <div>
+                  <strong>${escapeHtml(item.name)}</strong>
+                  <small>${Math.round(current.kcal)} kcal · 蛋白 ${round(current.p)}g · 碳水 ${round(current.c)}g · 脂肪 ${round(current.f)}g · ${confidence}</small>
+                </div>
+                <input type="number" min="1" max="3000" step="1" value="${round(item.grams)}" data-quick-grams="${index}" aria-label="${escapeHtml(item.name)}克数">
+                <button class="ai-remove" type="button" data-quick-remove="${index}" aria-label="移除${escapeHtml(item.name)}">×</button>
+              </div>
+            `;
+          }).join("")}
+          <div class="ai-total">
+            <span>本餐合计 <strong id="quickKcal">${Math.round(total.kcal)}</strong> kcal</span>
+            <span>${inferMeal(document.getElementById("quickLogInput").value)}</span>
+          </div>
+          <div class="ai-photo-tools">
+            <button class="btn primary" id="confirmQuickBtn" type="button">确认并加入今天</button>
+            <button class="btn ghost" id="cancelQuickBtn" type="button">取消</button>
+          </div>
+          <div class="ai-disclaimer">${result.warnings?.length ? `注意：${escapeHtml(result.warnings.join("；"))}。` : ""}确认前可以直接修改克数或移除识别错误的食物。</div>
+        </div>
+      `;
+    }
+    function updateQuickFromInput(input) {
+      const index = Number(input.dataset.quickGrams);
+      const item = pendingQuickItems[index];
+      if (!item) return;
+      item.grams = Math.max(1, Number(input.value) || 1);
+      renderQuickResult({
+        summary: "已根据你的修改重新计算",
+        warnings: [],
+        items: pendingQuickItems,
+        source: "local"
+      });
+    }
+    function clearQuickResult(message = "") {
+      pendingQuickItems = [];
+      const result = document.getElementById("quickLogResult");
+      if (result) result.innerHTML = "";
+      if (message) setQuickStatus(message);
+    }
+    async function analyzeMealTextWithDeepSeek(text, key) {
+      const prompt = [
+        "请把这段中文饮食描述拆分成实际吃过的食物、可食用克数和营养。",
+        `用户描述：${text}`,
+        "优先使用描述中明确给出的克数或毫升数；没有明确份量时按常见中式餐份估算，并标记中等或低可信。",
+        "饮品毫升可以近似按克计算。包含烹调油、酱汁或常见配料时，估算其实际摄入量。",
+        "热量单位为 kcal，蛋白质、碳水、脂肪单位为 g；每项营养必须对应该项的估算克数。",
+        "判断是否属于高嘌呤食物，例如动物内脏、红肉、虾、贝类、多数鱼类、浓肉汤和酵母提取物。",
+        "不要虚构用户没有提到的额外食物；最多返回 12 项。"
+      ].join("\n");
+      const response = await fetch(`${DEEPSEEK_API_BASE}/responses`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${key}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "deepseek-flash",
+          reasoning: {effort: "none"},
+          max_output_tokens: 2200,
+          instructions: "你是谨慎的食物营养估算助手。只处理用户明确描述的饮食，不提供医疗诊断。",
+          input: [{
+            role: "user",
+            content: [{type: "input_text", text: prompt}]
+          }],
+          text: {
+            format: {
+              type: "json_schema",
+              name: "meal_nutrition",
+              schema: MEAL_NUTRITION_SCHEMA
+            }
+          }
+        })
+      });
+      if (!response.ok) throw await deepseekError(response);
+      const payload = await response.json();
+      const responseText = extractResponseText(payload);
+      if (!responseText) throw new Error("智能识别没有返回可用结果");
+      let parsed;
+      try {
+        parsed = JSON.parse(responseText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+      } catch (error) {
+        throw new Error("智能识别结果格式异常");
+      }
+      const result = normalizeVisionResult(parsed);
+      return {...result, source: "deepseek"};
+    }
+    async function analyzeQuickText() {
+      if (quickBusy) return;
+      const input = document.getElementById("quickLogInput");
+      const button = document.getElementById("analyzeTextBtn");
+      const text = input.value.trim();
+      if (!text) {
+        setQuickStatus("先用一句话写下吃了什么，例如“两个鸡蛋、200克米饭”。", "warn");
+        input.focus();
+        return;
+      }
+      quickBusy = true;
+      button.disabled = true;
+      button.textContent = "正在计算…";
+      clearQuickResult();
+      setQuickStatus("正在拆分食物、份量和营养…");
+      let result;
+      const key = getDeepseekKey();
+      if (key) {
+        try {
+          result = await analyzeMealTextWithDeepSeek(text, key);
+        } catch (error) {
+          result = localParseFoodText(text);
+          result.warnings = [
+            `智能识别暂时不可用，已改用本机食物库`,
+            ...(result.warnings || [])
+          ];
+        }
+      } else {
+        result = localParseFoodText(text);
+      }
+      if (!result.items.length) {
+        setQuickStatus(result.warnings.join("；") || "没有识别出食物，请换一种说法。", "warn");
+      } else {
+        renderQuickResult(result);
+        setQuickStatus("热量图已生成。检查食物和克数后，点“确认并加入今天”。", "good");
+      }
+      quickBusy = false;
+      button.disabled = false;
+      button.textContent = "重新计算热量图";
+    }
+    function confirmQuickItems() {
+      const items = pendingQuickItems.map(quickScaledItem).filter(item => item.grams > 0);
+      if (!items.length) {
+        setQuickStatus("没有可加入的食物，请重新输入。", "warn");
+        return;
+      }
+      const sourceText = document.getElementById("quickLogInput").value;
+      const meal = inferMeal(sourceText);
+      items.forEach((item, index) => {
+        const per100 = item.grams > 0 ? 100 / item.grams : 0;
+        if (!foodByName(item.name)) {
+          const custom = state.customFoods.find(food => food.name === item.name && food.category === "智能识别");
+          if (custom) {
+            Object.assign(custom, {
+              kcal: round(item.kcal * per100),
+              p: round(item.p * per100),
+              c: round(item.c * per100),
+              f: round(item.f * per100),
+              highPurine: item.highPurine
+            });
+          } else {
+            state.customFoods.push({
+              name: item.name,
+              kcal: round(item.kcal * per100),
+              p: round(item.p * per100),
+              c: round(item.c * per100),
+              f: round(item.f * per100),
+              highPurine: item.highPurine,
+              category: "智能识别"
+            });
+          }
+        }
+        state.logs.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${index}-${Math.random()}`,
+          date: currentDate,
+          food: item.name,
+          meal,
+          grams: round(item.grams),
+          kcal: item.kcal,
+          p: item.p,
+          c: item.c,
+          f: item.f,
+          highPurine: item.highPurine,
+          source: "text",
+          createdAt: Date.now() + index
+        });
+      });
+      saveState();
+      const total = items.reduce((sum, item) => sum + item.kcal, 0);
+      clearQuickResult();
+      document.getElementById("quickLogInput").value = "";
+      document.getElementById("analyzeTextBtn").textContent = "生成热量图";
+      renderAll();
+      setQuickStatus(`已加入${meal}，共 ${items.length} 样、约 ${Math.round(total)} kcal。可以继续说下一餐。`, "good");
+      toast(`已记录 ${Math.round(total)} kcal`);
+    }
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const button = document.getElementById("voiceInputBtn");
+      const input = document.getElementById("quickLogInput");
+      if (!SpeechRecognition) {
+        input.focus();
+        setQuickStatus("当前浏览器不能直接调用语音。键盘已经打开，请点键盘右下角的麦克风说“两个鸡蛋、200克米饭”。", "warn");
+        return;
+      }
+      if (speechListening && speechRecognition) {
+        speechRecognition.stop();
+        return;
+      }
+      speechRecognition = new SpeechRecognition();
+      speechRecognition.lang = "zh-CN";
+      speechRecognition.interimResults = true;
+      speechRecognition.continuous = false;
+      speechRecognition.onstart = () => {
+        speechListening = true;
+        button.classList.add("listening");
+        button.textContent = "正在听，点此结束";
+        setQuickStatus("请自然说出吃了什么，说完后会自动生成热量图。");
+      };
+      speechRecognition.onresult = event => {
+        const transcript = Array.from(event.results).map(item => item[0].transcript).join("");
+        input.value = transcript;
+      };
+      speechRecognition.onerror = event => {
+        const message = event.error === "not-allowed"
+          ? "没有麦克风权限。请在系统设置中允许 Safari 使用麦克风。"
+          : "这次没有听清。可以重试，或直接点键盘上的麦克风。";
+        setQuickStatus(message, "warn");
+      };
+      speechRecognition.onend = () => {
+        speechListening = false;
+        button.classList.remove("listening");
+        button.textContent = "🎙 语音说";
+        if (input.value.trim()) analyzeQuickText();
+      };
+      try {
+        speechRecognition.start();
+      } catch (error) {
+        button.classList.remove("listening");
+        button.textContent = "🎙 语音说";
+        setQuickStatus("语音启动失败，请改用键盘麦克风输入。", "warn");
+      }
+    }
+    function setupInstallHint() {
+      const hint = document.getElementById("installHint");
+      if (!hint) return;
+      const standalone = window.navigator.standalone === true ||
+        window.matchMedia("(display-mode: standalone)").matches;
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(INSTALL_HINT_STORAGE) === "1";
+      } catch (error) {}
+      if (standalone || dismissed || !isIOS) {
+        hint.hidden = true;
+        return;
+      }
+      const isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+      document.getElementById("installHintText").textContent = isSafari
+        ? "点 Safari 底部的“分享”，选择“添加到主屏幕”。若桌面图标仍跳到 Safari，请删除旧图标后从正式链接重新添加。"
+        : "当前不是 Safari。请复制正式链接，用 Safari 打开后再选择“分享”→“添加到主屏幕”。";
+      hint.hidden = false;
+      document.getElementById("dismissInstallHint").addEventListener("click", () => {
+        hint.hidden = true;
+        try {
+          localStorage.setItem(INSTALL_HINT_STORAGE, "1");
+        } catch (error) {}
+      });
     }
 
     function deleteLog(id) {
@@ -1909,7 +2825,7 @@
       const key = getDeepseekKey();
       if (!key) {
         status.className = "api-key-status";
-        status.innerHTML = "<span>尚未设置。识别照片前需要填写密钥。</span>";
+        status.innerHTML = "<span>尚未设置。文字将使用本机食物库识别。</span>";
         return;
       }
       const masked = key.length > 10 ? `${key.slice(0, 4)}••••••${key.slice(-4)}` : "••••••";
@@ -1932,7 +2848,9 @@
       }
       input.value = "";
       renderDeepseekKeyStatus();
-      setVisionStatus("DeepSeek 密钥已保存在这台设备，可以拍照识别了。", "good");
+      setText("quickLogSource", "智能增强已开启");
+      setVisionStatus("DeepSeek 密钥已保存在这台设备，可以识别文字和照片了。", "good");
+      setQuickStatus("智能增强已开启。现在可以用更自然、更复杂的说法记录饮食。", "good");
       toast("DeepSeek 密钥已保存");
     }
 
@@ -1942,7 +2860,9 @@
       } catch (error) {}
       document.getElementById("deepseekApiKey").value = "";
       renderDeepseekKeyStatus();
+      setText("quickLogSource", "本机识别");
       setVisionStatus("DeepSeek 密钥已删除。照片仍可保存，但暂时不能自动识别。", "warn");
+      setQuickStatus("智能增强已关闭，文字仍可使用本机食物库识别常见食物。", "warn");
       toast("DeepSeek 密钥已删除");
     }
 
@@ -2533,6 +3453,46 @@
     document.querySelectorAll("[data-view-jump]").forEach(button => {
       button.addEventListener("click", () => showView(button.dataset.viewJump));
     });
+    document.getElementById("analyzeTextBtn").addEventListener("click", analyzeQuickText);
+    document.getElementById("voiceInputBtn").addEventListener("click", startVoiceInput);
+    document.getElementById("exampleChips").addEventListener("click", event => {
+      const chip = event.target.closest("[data-example]");
+      if (!chip) return;
+      document.getElementById("quickLogInput").value = chip.dataset.example;
+      document.getElementById("quickLogInput").focus();
+    });
+    document.getElementById("quickLogInput").addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        analyzeQuickText();
+      }
+    });
+    document.getElementById("quickLogResult").addEventListener("change", event => {
+      const input = event.target.closest("[data-quick-grams]");
+      if (input) updateQuickFromInput(input);
+    });
+    document.getElementById("quickLogResult").addEventListener("click", event => {
+      const remove = event.target.closest("[data-quick-remove]");
+      if (remove) {
+        pendingQuickItems.splice(Number(remove.dataset.quickRemove), 1);
+        if (!pendingQuickItems.length) {
+          clearQuickResult("识别结果已全部移除，请重新输入。");
+        } else {
+          renderQuickResult({
+            summary: "已移除一项食物",
+            warnings: [],
+            items: pendingQuickItems,
+            source: "local"
+          });
+        }
+        return;
+      }
+      if (event.target.closest("#confirmQuickBtn")) confirmQuickItems();
+      if (event.target.closest("#cancelQuickBtn")) {
+        clearQuickResult("已取消本次结果，没有写入饮食记录。");
+        document.getElementById("analyzeTextBtn").textContent = "生成热量图";
+      }
+    });
     document.getElementById("addFoodBtn").addEventListener("click", addFood);
     document.getElementById("foodGrams").addEventListener("keydown", event => {
       if (event.key === "Enter") addFood();
@@ -2726,6 +3686,7 @@
     }
     populateSettings();
     renderDeepseekKeyStatus();
+    setupInstallHint();
     renderAll();
   </script>
 </body>
