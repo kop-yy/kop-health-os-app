@@ -929,6 +929,62 @@
       font-weight: 800;
     }
 
+    .quick-exercise-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(120px, .7fr) auto;
+      gap: 9px;
+      align-items: end;
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px solid #d2e0e7;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(238,247,250,.92));
+    }
+
+    .quick-exercise-form .field label { color: #5f7078; }
+    .quick-exercise-form select,
+    .quick-exercise-form input {
+      min-height: 46px;
+      border-color: #c8dbe2;
+      background: #fff;
+    }
+
+    .quick-exercise-form .btn { min-height: 46px; white-space: nowrap; }
+
+    .quick-exercise-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .quick-exercise-list:empty { display: none; }
+
+    .quick-exercise-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border: 1px solid #e4d5cc;
+      border-radius: 999px;
+      color: #744b38;
+      background: #fff5ef;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .quick-exercise-chip button {
+      width: 19px;
+      height: 19px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: #a45d46;
+      background: #f7ded4;
+      font-weight: 900;
+      line-height: 19px;
+    }
+
     .balance-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1250,6 +1306,8 @@
       .data-tools { grid-template-columns: 1fr; }
       .balance-card { padding: 16px; }
       .balance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quick-exercise-form { grid-template-columns: 1fr; }
+      .quick-exercise-form .btn { width: 100%; }
       .balance-metric { min-height: 104px; }
       .balance-metric strong { font-size: 21px; }
       .balance-row { grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, .7fr)); font-size: 10px; }
@@ -1336,12 +1394,24 @@
       <article class="card balance-card">
         <div class="balance-head">
           <div>
-            <span class="balance-kicker">第一阶段目标</span>
-            <h2><span id="goalStartWeight">99.4</span> → <span id="goalTargetWeight">91.0</span> kg</h2>
-            <p>已减 <strong id="goalLost">0.0</strong> kg · 还需 <strong id="goalRemaining">8.4</strong> kg</p>
+            <span class="balance-kicker">今日运动</span>
+            <h2>选择运动，自动增加消耗</h2>
+            <p>运动只增加预计消耗和今日缺口，不会增加2200 kcal饮食预算。</p>
           </div>
-          <span class="balance-fixed">固定预算</span>
+          <span class="balance-fixed" id="balanceFixedBudget">预算 2200</span>
         </div>
+        <form class="quick-exercise-form" id="quickExerciseForm">
+          <div class="field">
+            <label for="quickExerciseType">运动方式</label>
+            <select id="quickExerciseType"></select>
+          </div>
+          <div class="field">
+            <label for="quickExerciseMinutes">时长（分钟）</label>
+            <input id="quickExerciseMinutes" type="number" min="1" max="360" inputmode="numeric" placeholder="例如45">
+          </div>
+          <button class="btn primary" id="quickExerciseAddBtn" type="submit">加入今天的运动</button>
+        </form>
+        <div class="quick-exercise-list" id="quickExerciseList"></div>
         <div class="balance-grid">
           <div class="balance-metric budget"><span>每日饮食预算</span><strong id="balanceBudget">2200</strong><small>kcal，不随运动加餐</small></div>
           <div class="balance-metric base"><span>无训练预计消耗</span><strong id="balanceBaseline">2495</strong><small>按近期步数估算</small></div>
@@ -1648,7 +1718,6 @@
           <div class="field"><label for="sexInput">生理性别</label><select id="sexInput"><option value="male">男</option><option value="female">女</option></select></div>
           <div class="field"><label for="heightInput">身高 cm</label><input id="heightInput" type="number" min="120" max="230" step="0.1"></div>
           <div class="field"><label for="currentWeightInput">当前体重 kg</label><input id="currentWeightInput" type="number" min="30" max="250" step="0.1"></div>
-          <div class="field"><label for="goalWeightInput">第一阶段目标体重 kg</label><input id="goalWeightInput" type="number" min="40" max="250" step="0.1"></div>
           <div class="field"><label for="avgStepsInput">平均每日步数</label><input id="avgStepsInput" type="number" min="0" max="100000" step="100"></div>
           <div class="field"><label for="trainingDaysInput">每周最低训练次数</label><input id="trainingDaysInput" type="number" min="0" max="7"></div>
           <div class="field"><label for="calorieTargetInput">每日固定热量预算</label><input id="calorieTargetInput" type="number" min="1200" max="4500" step="10"></div>
@@ -2386,11 +2455,21 @@
       }).join("");
     }
 
+    function populateQuickExerciseSelect() {
+      const select = document.getElementById("quickExerciseType");
+      select.innerHTML = EXERCISES.map(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = `${item.name} · 约${item.met} MET`;
+        return option;
+      }).join("");
+    }
+
     function renderProfile() {
       const p = state.profile;
       setText("appTitle", "今天吃了什么？");
       document.getElementById("profileLine").textContent =
-        `${p.weight}kg → ${p.goalWeight}kg · 每日预算 ${p.targetCalories} kcal`;
+        `${p.weight}kg · 每日预算 ${p.targetCalories} kcal · 数据只保存在本机`;
       setText("calTarget", p.targetCalories);
       setText("proteinTarget", p.targetProtein);
       setText("carbTarget", p.targetCarbs);
@@ -2485,16 +2564,8 @@
       const totalBurn = baseline + exerciseTotal.kcal;
       const actualDeficit = Math.round(totalBurn - total.kcal);
       const targetDeficit = Math.max(100, Number(p.targetDeficit) || 450);
-      const startWeight = Number(p.startWeight) || Number(p.weight) || 99.4;
-      const goalWeight = Number(p.goalWeight) || 91;
-      const currentWeight = Number(p.weight) || startWeight;
-      const lost = round(startWeight - currentWeight);
-      const remaining = round(Math.max(0, currentWeight - goalWeight));
-
-      setText("goalStartWeight", round(startWeight).toFixed(1));
-      setText("goalTargetWeight", round(goalWeight).toFixed(1));
-      setText("goalLost", Math.max(0, lost).toFixed(1));
-      setText("goalRemaining", remaining.toFixed(1));
+      const currentWeight = Number(p.weight) || 99.4;
+      setText("balanceFixedBudget", `预算 ${Math.round(p.targetCalories)}`);
       setText("balanceBudget", Math.round(p.targetCalories));
       setText("balanceBaseline", Math.round(baseline));
       setText("balanceExercise", Math.round(exerciseTotal.kcal));
@@ -2555,6 +2626,55 @@
           </div>
         `).join("")}
       `;
+      renderQuickExerciseList();
+    }
+
+    function renderQuickExerciseList() {
+      const container = document.getElementById("quickExerciseList");
+      const entries = (state.exercises || [])
+        .filter(item => item.date === currentDate)
+        .sort((a, b) => a.createdAt - b.createdAt);
+      container.innerHTML = entries.map(item => `
+        <span class="quick-exercise-chip">
+          ${escapeHtml(item.name)} · ${item.minutes}分钟 · +${Math.round(item.kcal)} kcal
+          <button type="button" data-delete-quick-exercise="${item.id}" aria-label="删除${escapeHtml(item.name)}">×</button>
+        </span>
+      `).join("");
+    }
+
+    function addQuickExercise() {
+      const select = document.getElementById("quickExerciseType");
+      const minutesInput = document.getElementById("quickExerciseMinutes");
+      const name = select.value;
+      const minutes = Number(minutesInput.value);
+      const exercise = EXERCISES.find(item => item.name === name);
+      if (!exercise || !minutes || minutes <= 0) {
+        toast("请选择运动并填写有效时长");
+        minutesInput.focus();
+        return;
+      }
+      const kcal = exercise.met * 3.5 * state.profile.weight / 200 * minutes;
+      state.exercises.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+        date: currentDate,
+        name: exercise.name,
+        met: exercise.met,
+        minutes,
+        weight: state.profile.weight,
+        kcal,
+        createdAt: Date.now()
+      });
+      saveState();
+      minutesInput.value = "";
+      renderAll();
+      toast(`已增加 ${Math.round(kcal)} kcal消耗，饮食预算保持不变`);
+    }
+
+    function deleteQuickExercise(id) {
+      state.exercises = (state.exercises || []).filter(item => item.id !== id);
+      saveState();
+      renderAll();
+      toast("运动记录已删除");
     }
 
     function renderSmartStatus(total) {
@@ -2805,6 +2925,7 @@
     function renderAll() {
       populateFoodSelect();
       populateExerciseSelect();
+      populateQuickExerciseSelect();
       renderProfile();
       renderToday();
       renderRecentFoods();
@@ -3795,7 +3916,6 @@
       document.getElementById("sexInput").value = p.sex;
       document.getElementById("heightInput").value = p.height;
       document.getElementById("currentWeightInput").value = p.weight;
-      document.getElementById("goalWeightInput").value = p.goalWeight;
       document.getElementById("avgStepsInput").value = p.avgDailySteps;
       document.getElementById("trainingDaysInput").value = p.trainingDays;
       document.getElementById("calorieTargetInput").value = p.targetCalories;
@@ -3909,6 +4029,14 @@
       if (!chip) return;
       document.getElementById("quickLogInput").value = chip.dataset.example;
       document.getElementById("quickLogInput").focus();
+    });
+    document.getElementById("quickExerciseForm").addEventListener("submit", event => {
+      event.preventDefault();
+      addQuickExercise();
+    });
+    document.getElementById("quickExerciseList").addEventListener("click", event => {
+      const id = event.target.closest("[data-delete-quick-exercise]")?.dataset.deleteQuickExercise;
+      if (id) deleteQuickExercise(id);
     });
     document.getElementById("quickLogInput").addEventListener("keydown", event => {
       if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
@@ -4081,7 +4209,6 @@
       p.sex = document.getElementById("sexInput").value;
       p.height = safeInt(document.getElementById("heightInput").value, p.height);
       p.weight = safeInt(document.getElementById("currentWeightInput").value, p.weight);
-      p.goalWeight = safeInt(document.getElementById("goalWeightInput").value, p.goalWeight);
       p.avgDailySteps = safeInt(document.getElementById("avgStepsInput").value, p.avgDailySteps);
       p.trainingDays = safeInt(document.getElementById("trainingDaysInput").value, p.trainingDays);
       p.targetCalories = safeInt(document.getElementById("calorieTargetInput").value, p.targetCalories);
